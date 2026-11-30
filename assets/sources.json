@@ -2,7 +2,7 @@
   {
     "path": "analysis/test-register/register.json",
     "role": "Current result counts and verbatim register rows",
-    "sha256": "7ee57fb0435328ff3c7f0c9abce8e404c4b23fd218ffe5b63d49e3f16724b73d"
+    "sha256": "9e4309b7110a08c03015c5f396221dcf98095ba5d22fee2b7e48066f97d59bce"
   },
   {
     "path": "reports/Passkey feasibility paper - Revision 8.md",
@@ -337,12 +337,12 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.css",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "744bcec87c04d5fe0cbfd6ba8f312bd785a9e0936c219dfb993698c5830a5ec5"
+    "sha256": "86f60daa5d1186a158cb344be13816252009076cdd6d61ec1094acadd54b88e2"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "38ab7fd03d7db1abd04ed92728421a9fe52d5c8fce9fbf0ab7e0fb73d1aa0c2a"
+    "sha256": "9f327193c024abc5b4246a51c31a1c3d98b7fb4020169859f9d12be76eec5f41"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/schema-data.js",
@@ -367,7 +367,7 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/index.html",
     "role": "Key editor page (N39), wrapped in the site header, navigation, introduction and footer by build.py",
-    "sha256": "be81ceefd9cacee477b346cc18300fc8142f28cedf0d0204908651b7d1c8bbc6"
+    "sha256": "678e7bcc7e3d59177e7b7a44eb9c55d5f0dd9a542f4e253068496a9fce851653"
   },
   {
     "path": "analysis/demo-site/media/editor/site-frame.css",
