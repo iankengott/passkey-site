@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passkey recovery sheet (blank)</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1c1c1c; background: #fff; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1rem 0 1.5rem; }
+  .g { border: 2px solid #1c1c1c; border-radius: 4px; height: 3.5rem; position: relative; }
+  .g span { position: absolute; top: 2px; left: 6px; font-size: .75rem; color: #555; }
+  .g.check { grid-column: span 2; border-style: dashed; }
+  .line { border-bottom: 1px solid #1c1c1c; min-height: 2rem; margin: .25rem 0 1rem; }
+  .label { font-weight: 600; }
+  ol li, ul li { margin-bottom: .25rem; }
+  @media print { body { margin: 1cm; max-width: none; } }
+</style>
+</head>
+<body>
+<h1>Passkey recovery sheet</h1>
+<p>This sheet is blank. The recovery key is not on it and never will be. Write the key on this sheet by hand, with a pen, when <code>passkey backup setup</code> shows it on the screen. The screen shows it once.</p>
+
+<p class="label">Write the 14 groups here. Four letters or digits in each box. Use capital letters and the digits 2 to 7.</p>
+<div class="groups">
+  <div class="g"><span>1</span></div><div class="g"><span>2</span></div><div class="g"><span>3</span></div><div class="g"><span>4</span></div>
+  <div class="g"><span>5</span></div><div class="g"><span>6</span></div><div class="g"><span>7</span></div><div class="g"><span>8</span></div>
+  <div class="g"><span>9</span></div><div class="g"><span>10</span></div><div class="g"><span>11</span></div><div class="g"><span>12</span></div>
+  <div class="g"><span>13</span></div><div class="g check"><span>14 (the last group, the check group)</span></div>
+</div>
+
+<p class="label">Date you wrote it</p>
+<div class="line"></div>
+<p class="label">Name of the key (for example the colour or a label you put on it)</p>
+<div class="line"></div>
+<p class="label">Where this sheet is kept</p>
+<div class="line"></div>
+
+<h2>Keep it safe</h2>
+<ul>
+  <li>Store the sheet away from your backup files. A backup file is useless without this sheet. This sheet is useless without a backup file. Together they open your passwords.</li>
+  <li>Keep it somewhere you will still find it in a year: a drawer, a folder of important papers, a safe.</li>
+  <li>Do not photograph it. Do not type it into a file, an email or a chat.</li>
+  <li>If you make a new recovery key (<code>passkey backup rotate</code>), use a new sheet. Keep the old one until you have made a new backup.</li>
+  <li>If you lose the sheet, the backup files cannot be opened. Make a new key and a new backup while you still have the key.</li>
+</ul>
+
+<h2>When you need it</h2>
+<p>On a new key, run <code>passkey backup restore FILE</code>. The program asks for the 14 groups. Type them from this sheet, then hold the key's button for 3 seconds when its light flashes lime.</p>
+</body>
+</html>

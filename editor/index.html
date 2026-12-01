@@ -14,7 +14,7 @@
 <section class="intro" aria-labelledby="h-intro">
   <h1 id="h-intro">Edit your key</h1>
   <p class="lead">Change how the approval card looks, what it says, and how the key’s light blinks. Every change has to pass the safety checks, so a card can never hide which site you are approving.</p>
-  <p class="mode-note" id="mode-note">This page starts in demo mode, on made-up sample data, and sends nothing anywhere. Key mode, which reads and changes your own key, needs the Passkey program and browser extension installed on this computer. <a href="../compatibility.html">What works where</a>.</p>
+  <p class="mode-note" id="mode-note">This page starts in demo mode, on made-up sample data, and sends nothing anywhere. Key mode, which reads and changes your own key, needs the Passkey program and browser extension installed on this computer. <a href="../guides.html">Setup guides</a>. <a href="../compatibility.html">What works where</a>.</p>
   <div class="chips" aria-label="Status">
       <span class="chip fill">Editor</span>
       <span class="chip warn">Demo mode, not connected to a key</span>
@@ -78,7 +78,7 @@
   <p>Key editor (N39). In demo mode the sites and accounts are made up. The page makes no network requests, and it never talks to a key itself: only the Passkey extension does, after you confirm in its own window and press the key. Departure Mono is by Helena Zhang, SIL Open Font License.</p>
   <div class="scenes" id="scenes" aria-label="Quick scenes"></div>
 </section>
-<footer><div class="foot-in"><nav aria-label="Footer"><a href="../store.html">Reserve a key</a><a href="../editor/index.html">Edit your key</a><a href="../compatibility.html#works">What does not work?</a><a href="../security.html#evidence">Test evidence</a><a href="../assets/sources.json">Source record</a></nav><p class="foot-made">Made by Ian Kengott. Contact: <a href="mailto:iankengott@usf.edu">iankengott@usf.edu</a>. <span class="fine">Passkey, formerly Skeleton Key. No analytics, accounts or credential collection.</span></p><p class="foot-legal">Google, Google Chrome, ChatGPT, OpenAI, Spotify, Discord and Microsoft Outlook are trademarks of their owners. No affiliation or endorsement. Product screens are recreations.</p></div></footer>
+<footer><div class="foot-in"><nav aria-label="Footer"><a href="../store.html">Reserve a key</a><a href="../guides.html">Setup guides</a><a href="../editor/index.html">Edit your key</a><a href="../compatibility.html#works">What does not work?</a><a href="../security.html#evidence">Test evidence</a><a href="../assets/sources.json">Source record</a></nav><p class="foot-made">Made by Ian Kengott. Contact: <a href="mailto:iankengott@usf.edu">iankengott@usf.edu</a>. <span class="fine">Passkey, formerly Skeleton Key. No analytics, accounts or credential collection.</span></p><p class="foot-legal">Google, Google Chrome, ChatGPT, OpenAI, Spotify, Discord and Microsoft Outlook are trademarks of their owners. No affiliation or endorsement. Product screens are recreations.</p></div></footer>
 
 <dialog id="dlg-update" aria-labelledby="dlg-h"></dialog>
 <dialog id="dlg-reset" aria-labelledby="dlg-reset-h">
@@ -90,6 +90,7 @@
 
 <script src="schema-data.js"></script>
 <script src="validate.js"></script>
+<script src="backup-status.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

@@ -179,7 +179,7 @@
   }
 
   // ---------------------------------------------------------------- panels
-  const TABS = [['colours', 'Colours'], ['look', 'Look'], ['layout', 'Layout'], ['wording', 'Wording'], ['details', 'Details'], ['led', 'Key LED'], ['sounds', 'Sounds'], ['timing', 'Timing'], ['sites', 'Sites'], ['themes', 'Themes'], ['locked', 'Locked']];
+  const TABS = [['colours', 'Colours'], ['look', 'Look'], ['layout', 'Layout'], ['wording', 'Wording'], ['details', 'Details'], ['led', 'Key LED'], ['sounds', 'Sounds'], ['timing', 'Timing'], ['sites', 'Sites'], ['backup', 'Backup'], ['themes', 'Themes'], ['locked', 'Locked']];
 
   function panelColours() {
     const box = [];
@@ -410,6 +410,35 @@
     withSites(S, false);
     ui.shade = null; buildPanel(); changed(true); if (msg) toast(msg);
   }
+  // The Backup panel (firmware 0.11). It shows the backup status and lists the commands. It has no field, no file chooser and no button that starts anything:
+  // a backup, a restore and a setup happen in a terminal, where the key's own 3 second hold approves them. The recovery key and the passwords are never typed,
+  // shown or read on this page. In key mode the status comes from the Passkey software through the extension (numbers, one date, yes or no).
+  function panelBackup() {
+    const B = window.PKBackupStatus;
+    const box = el('div', { class: 'bk-status', role: 'status', 'aria-live': 'polite' }, el('p', { text: 'Reading the backup status...' }));
+    const paint = (answer, demo) => {
+      const d = B.describe(answer);
+      box.replaceChildren(
+        demo ? el('p', { class: 'note', text: 'Demo mode: these numbers are made up. Connect your key to see yours.' }) : null,
+        el('p', { class: 'bk-head bk-' + d.kind, text: d.headline }),
+        d.facts.length ? el('dl', { class: 'bk-facts' }, d.facts.map(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })])) : null,
+        d.next ? el('p', { text: d.next }) : null);
+    };
+    if (keyInfo.mode === 'key') { Bridge.call('backupStatus').then(r => paint(r, false), () => paint(null, false)); }
+    else paint(B.DEMO_ANSWER, true);
+    const copy = c => { try { navigator.clipboard.writeText(c).then(() => toast('Copied the command. Paste it in a terminal.'), () => toast('Select the command and copy it by hand.')); } catch { toast('Select the command and copy it by hand.'); } };
+    return [
+      group('Where your backup stands', box),
+      group('Commands', el('p', { class: 'intro', text: 'Run these in a terminal (on Windows, PowerShell). A command marked with the key needs a 3 second hold of the key\'s button. Hold it when the light flashes lime. A tap does nothing.' }),
+        el('ul', { class: 'bk-cmds' }, B.COMMANDS.map(c => el('li', {},
+          el('code', { text: c.cmd }), c.press ? el('span', { class: 'bk-hold', text: ' hold the button' }) : null, ' ',
+          el('button', { type: 'button', class: 'small', 'aria-label': 'Copy: ' + c.cmd, onclick: () => copy(c.cmd), text: 'Copy' }), el('br'), c.what)))),
+      group('The recovery key', el('p', { text: 'Setup shows the recovery key on the screen once. Write it by hand on a paper sheet. It is never saved on this PC, never put in a file and never shown on this page. Keep the paper apart from your backup files.' }),
+        el('p', {}, el('a', { href: 'recovery-sheet.html', target: '_blank', rel: 'noopener', text: 'Open the blank recovery sheet' }), ' to print and fill in. The key is not on it.')),
+      group('What a backup holds', el('ul', { class: 'bk-list' }, B.WHAT_IS_IN.map(t => el('li', { text: t }))),
+        el('h4', { text: 'What it leaves out' }), el('ul', { class: 'bk-list' }, B.WHAT_IS_NOT_IN.map(t => el('li', { text: t })))),
+    ];
+  }
   function panelThemes() {
     const cards = ORDER.map(id => {
       const t = THEMES[id], c = t.theme.shade, mid = [0, 1, 2].map(k => Math.round(([c.r, c.g, c.b][k][0] + [c.r, c.g, c.b][k][1]) / 2));
@@ -425,7 +454,7 @@
         el('ul', { class: 'locked-list' }, SCHEMA['x-locked'].map(x => el('li', {}, el('b', { text: x.what + ' ' }), badge('locked'), el('br'), x.why)))),
     ];
   }
-  const PANELS = { colours: panelColours, look: panelLook, layout: panelLayout, wording: panelWording, details: panelDetails, led: panelLed, sounds: panelSounds, timing: panelTiming, sites: panelSites, themes: panelThemes, locked: panelLocked };
+  const PANELS = { colours: panelColours, look: panelLook, layout: panelLayout, wording: panelWording, details: panelDetails, led: panelLed, sounds: panelSounds, timing: panelTiming, sites: panelSites, backup: panelBackup, themes: panelThemes, locked: panelLocked };
 
   function buildTabs() {
     const t = $('#tabs'); t.replaceChildren(...TABS.map(([id, label]) => el('button', { type: 'button', role: 'tab', id: 'tab-' + id, 'aria-selected': ui.tab === id ? 'true' : 'false', onclick: () => { ui.tab = id; buildTabs(); buildPanel(); } }, label)));

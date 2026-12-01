@@ -1,5 +1,5 @@
 {
-  "date": "26 November 2026",
+  "date": "30 November 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1309,6 +1309,41 @@
       "Tested",
       "Model",
       "Untested-05, 26 November 2026. NixOS 26.11pre with Plasma 6 and SDDM in a test VM, on a throwaway layer over the untouched guest disk (2.5 GB written, no snapshot made), run from a test harness. The release v0.6 program for Linux, downloaded in the guest, hash checked against SHA256SUMS, not a test build. The key was the firmware 0.10 hub simulator (not hardware), which the program accepts only when installed with its test rig flag. Passed: the uninstall stopped the signer, removed the startup entry, the native messaging file for the browser, the command and the install folder in the user's home, and said it left the system udev rule alone because the installer did not write it. A listing before and after showed no Passkey folder, command, browser registration, systemd unit or process left in the home. The extension card stays in the browser profile, as the program says. Found: the group and the udev rule stayed because they come from the system configuration, and the uninstall does not say to remove the block. After the block was deleted and nixos-rebuild switch run again, the group and the rule were gone and the user was back to the users group. Limits: simulated key, no real board, the reinstall within a minute of an uninstall was not tried. After the run the guest was shut down and the disk and UEFI variables were restored and match their hashes from before. The VM host memory error qualification applies."
+    ],
+    [
+      "R190",
+      "Encrypted backup and restore on key firmware 0.11: setup, backup, check, restore, rotate, the 3 second hold",
+      "Repeatable",
+      "Model",
+      "Backup design, 30 November 2026. Firmware 0.11 on the host simulator, which runs the key's own C code with a clock and a button the test controls. Not a real key. 161 of 161 checks in the new C backup test, plain and under the address and undefined behaviour checkers, and the other C suites still pass (48, 68, 114, 113 and 159). The file holds saved passwords and a site list, padded, encrypted with XChaCha20 and Poly1305, with the header authenticated. A tap or an early release refuses, a hold of 3 seconds approves, nothing is written without it, and a sites only list and a file check need no press. Every header and tag byte flipped, a cut or long file, a wrong key, an older file and another key's file were refused. A power cut at every flash step left a whole database. A version 1 database migrates to version 2. 57 Bend laws prove, and a model check of 103,194 events found one real bug (a wipe between a held rotation and the check group), now fixed. A second reader (libsodium through PyNaCl and a standard library script) opens the files and refuses the flipped ones. Go program: whole suite passes, parity against the Python version 186 of 186. Passkeys are not in a backup by design. The hold feel and the lime light are untested on a board."
+    ],
+    [
+      "R191",
+      "Encrypted backup on Debian 13 GNOME in a VM: setup, backup, restore onto a second key, ten Chromium fills, refusals, secret scan",
+      "Tested",
+      "Synthetic page",
+      "Backup design, 30 November 2026. Debian 13 GNOME VM on a test host, real Chromium 156 with the extension, a program built from the 0.11 source (it says installer 0.6, not a release file) and the firmware 0.11 simulator as the key, not hardware. Three accounts on made up local pages: two with a password and one passkey only. Setup ran on a real terminal with a 3 second hold. The backup held 2 passwords and 3 sites, the sites only list needed no press, and the status said changes had happened after a fourth account was added. A second simulated key was pinned empty. A wrong key, a mistyped key (check group), a flipped byte, a tap, no press, a file from another key without the new key flag, and an older file next to a newer one were each refused and the key stayed empty. The right restore brought back 2 passwords and 3 sites and not the fourth account. Ten Chromium fills on the restored key each showed the approval box and filled the right password. With no press nothing filled. A raw client without the helper could not export without a hold, could not restore onto a key with passwords, and could not replay an older file without both allow flags. A scan of the shell history, the journal, temporary folders, program folders, Chromium profile and the clipboard found no password and no recovery key (a planted control file was found). Backup file mode 0600. Found: the status after a restore compares with the backup this PC made for the first key, so it says the site list changed. The install ran without a polkit agent. The host has an unresolved memory error that qualifies all VM evidence."
+    ],
+    [
+      "R192",
+      "Encrypted backup on Windows 11 Home in a VM: the same run with the Windows programs, console prompt, file access, secret scan",
+      "Tested",
+      "Synthetic page",
+      "Backup design, 30 November 2026. Windows 11 Home build 26300 VM, Chrome 157 with the extension loaded the real way, the Windows build of the program and of the firmware 0.11 simulator (built with MinGW), not hardware, no internet in the guest. Same cases as Debian with the same results: setup in a real console window with a 3 second hold, backup, sites only list without a press, restore onto a second simulated key with the recovery key typed at the program's hidden prompt, ten Chrome fills with the right user name and password (checked by a hash the page reports), no fill without a press, every refusal, and the raw client cases. The recovery key prompt did not echo, and the screen cleared after the check group. The backup file and folder had only inherited access for the user, SYSTEM and Administrators. NTFS hard links work in the folder. A scan of the local application data, the temporary folders, the PowerShell history and the clipboard found no password and no recovery key (a planted control file was found). Notes: the guest had a leftover entry from an older test that stopped the installer until removed, and Chrome 157 ignores the command line extension switch, so the extension was loaded through Developer mode. SmartScreen was not run with the 0.11 program. Whether the hard link or the rename fallback ran was not seen. The guest was restored to its as found state and checked by hash."
+    ],
+    [
+      "R193",
+      "Key editor Backup tab: status and commands only, never the recovery key or a password",
+      "Repeatable",
+      "Model",
+      "Backup design, 30 November 2026. A new tab in the key editor shows the newest backup number, the date, the count of password changes and whether the site list changed since, and lists the terminal commands with a note for the four that need a hold. It has no field, no file chooser and no button that starts anything. In key mode the status comes through the extension from one read only call that the helper cuts down to numbers, a date and yes or no. 48 checks pass on the status text, hostile answers (markup, a key, a password, a path), the absence of any input in the panel and the blank sheet; 13 checks pass on the extension side (one backup operation, no other can be asked for, other pages refused); the Go tests cover the filter and a live signer answer. The rules and prompt reader checks (70 and 25) still pass. A headless Chrome screenshot of the demo page at two widths was taken. The extension side has not run in a real desktop browser with a real key, and the long regression of the adapter checks was not run."
+    ],
+    [
+      "R194",
+      "Setup drive grown to 1024 byte clusters, with a test that fails if the image overruns the flash region",
+      "Repeatable",
+      "Model",
+      "Backup design, 30 November 2026. The setup drive volume was near the limit of 4,084 clusters of 512 bytes for a FAT12 volume (the 0.10 drive had 4 clusters left), and the 0.11 program with the backup commands adds about 72 KB to the two installers. The image now uses 1024 byte clusters, which FAT12 can count up to 4,182,016 bytes, more than the whole 3,080,192 byte region. With the 0.11 build the volume is 2,084,864 bytes, the region used is 2,088,960 and 991,232 bytes are free. Three readers (fsck, mtools and 7-Zip) read the new volume, and the firmware checks the boot sector against the info sector. New tests fail if the image would overrun the region, if less than 256 KB stays free, if the volume nears the cluster limit, or if 80 KB more installer does not fit. 56 of 56 setup drive tests and 159 of 159 firmware drive checks pass. Not flashed: no board exists."
     ]
   ]
 }

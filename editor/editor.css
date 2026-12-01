@@ -257,3 +257,15 @@ dialog .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .pk .pk-g-square{width:8px;height:8px;border:var(--lw) solid var(--ink);background:var(--ink)}
 .pk .pk-g-key{width:14px;height:6px;border:var(--lw) solid var(--ink);border-radius:var(--rad)}
 .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+
+/* Backup panel (firmware 0.11) */
+.bk-status{display:flex;flex-direction:column;gap:6px}
+.bk-head{font-weight:600}
+.bk-facts{margin:0;display:flex;flex-direction:column}
+.bk-facts dt{color:var(--ink2);margin-top:6px}
+.bk-facts dd{margin:0;overflow-wrap:anywhere}
+.bk-cmds,.bk-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.bk-list li{padding-left:12px;position:relative}
+.bk-list li::before{content:"-";position:absolute;left:0}
+.bk-cmds code{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;word-break:break-all}
+.bk-hold{font-size:12px;color:var(--ink2);border:1px solid var(--ctl);padding:0 5px;white-space:nowrap}
