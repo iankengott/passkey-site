@@ -342,7 +342,7 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "9f327193c024abc5b4246a51c31a1c3d98b7fb4020169859f9d12be76eec5f41"
+    "sha256": "7417c53c8646f02bc1aaf8e19151de48a483957f21b97b8048a3b6725fa17352"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/schema-data.js",
@@ -717,16 +717,16 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "c98f7d92fbb38e6747cb85643c31e5a3eb88a133782e7432f1d8acb163b7223d"
+    "sha256": "b52136be782e3cdcc8ca77052a7b89fd72b9b8a1e36be4615e9fb00d1467cad6"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "64087d868fca48317ef42da133283dc3550d75760caa160a6e6b5a11bae2ecc9"
+    "sha256": "2d8f1bbb1df46e7c43d4a5db0dc08730a69603d41fdc6f3e617c75d1559fe915"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "5f56a8a2d77fadf7d3063d723018ccde9af5731de91017dcc1014804a80bb59a"
+    "sha256": "622887f5ea062b6c7a7a2643fd53bc50187670f539000b66b108c36bf752f117"
   }
 ]
