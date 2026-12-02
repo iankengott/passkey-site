@@ -717,7 +717,7 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "95b7b624ab5cbf85ce9bfbfe782f285c66acc20bb90a7b6b43130f176db08360"
+    "sha256": "8018eca8e5949725e6e3246377fce5fb4532d90a40ebc4bddeedbc71ebca815c"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
