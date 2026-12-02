@@ -1,5 +1,5 @@
 {
-  "date": "30 November 2026",
+  "date": "2 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1344,6 +1344,139 @@
       "Repeatable",
       "Model",
       "Backup design, 30 November 2026. The setup drive volume was near the limit of 4,084 clusters of 512 bytes for a FAT12 volume (the 0.10 drive had 4 clusters left), and the 0.11 program with the backup commands adds about 72 KB to the two installers. The image now uses 1024 byte clusters, which FAT12 can count up to 4,182,016 bytes, more than the whole 3,080,192 byte region. With the 0.11 build the volume is 2,084,864 bytes, the region used is 2,088,960 and 991,232 bytes are free. Three readers (fsck, mtools and 7-Zip) read the new volume, and the firmware checks the boot sector against the info sector. New tests fail if the image would overrun the region, if less than 256 KB stays free, if the volume nears the cluster limit, or if 80 KB more installer does not fit. 56 of 56 setup drive tests and 159 of 159 firmware drive checks pass. Not flashed: no board exists."
+    ],
+    [
+      "R195",
+      "Windows quick reinstall keeps the new program",
+      "Repeatable",
+      "Model",
+      "The uninstaller parks the running image. The cleanup job can delete only the parked name. A failed rename schedules no deletion. The earlier release lost the reinstalled file in two cycles. The final installer passed immediate reinstall and kept the new image after 55 seconds. Uninstall then removed its folder."
+    ],
+    [
+      "R196",
+      "Passkey-only entries do not get a Fill username prompt",
+      "Repeatable",
+      "Synthetic page",
+      "The same local username form was tested with and without a saved password. The control still produced the prompt. The real Chromium extension run passed 57 checks."
+    ],
+    [
+      "R197",
+      "Newly added sites get a prompt on their first page and frame loads",
+      "Repeatable",
+      "Synthetic page",
+      "The old refresh throttle missed the first request on eight page loads and eight frame loads. The fixed Chromium extension showed the prompt on all sixteen loads. The fixture waited 400 milliseconds after load before requesting the credential."
+    ],
+    [
+      "R198",
+      "SSH handles a known-hosts path containing spaces",
+      "Repeatable",
+      "Model",
+      "A throwaway SSH server exercised strict host checking through the real control option. The quoted path succeeded, the unquoted control failed, and all three tests passed."
+    ],
+    [
+      "R199",
+      "KDE approval expiry is recorded as expired",
+      "Repeatable",
+      "Model",
+      "Eight broker tests passed. They distinguish deadline expiry, an early close, an early cancellation and an invalid reply."
+    ],
+    [
+      "R200",
+      "Backup status uses the restored site baseline",
+      "Repeatable",
+      "Model",
+      "Restoring to a second simulated key on the same PC records the restored set and site list. The status recognises that baseline. The Go test also confirms the previous set's date is not shown for a different set."
+    ],
+    [
+      "R201",
+      "NixOS setup recognises an applied group and device rule",
+      "Repeatable",
+      "Model",
+      "The installer reports that setup is already applied when both the group membership and the rule are present. Partial fixtures still show the setup block. All 51 installer checks passed."
+    ],
+    [
+      "R202",
+      "The editor reads backup status through the installed Chromium extension",
+      "Tested",
+      "Synthetic page",
+      "The Backup tab in Debian Chromium matched the terminal on the latest device and local backup and the password change count. The same request from an unrelated local sign-in page received no reply."
+    ],
+    [
+      "R203",
+      "SmartScreen behaviour for the unsigned Windows installer",
+      "Tested",
+      "Synthetic page",
+      "The final installer with the download mark showed the unrecognized app warning online and the unavailable warning offline. The unmarked copy launched and reported version 0.7."
+    ],
+    [
+      "R204",
+      "Linux installer and backup smoke run in Debian",
+      "Tested",
+      "Synthetic page",
+      "The final installer set up two simulated keys. Chromium filled the same fixture password before backup and after restore. Restore rebuilt four sites, status recognised the restored baseline and uninstall removed the registered files. The disk and UEFI hashes matched after cleanup."
+    ],
+    [
+      "R205",
+      "Windows installer and backup smoke run in Windows Home",
+      "Tested",
+      "Synthetic page",
+      "The final installer set up two simulated keys. Chrome filled the same fixture password before backup and after restore. Restore rebuilt four sites, status recognised the restored baseline and uninstall removed the application folder and entries. The disk, UEFI and TPM hashes matched after cleanup."
+    ],
+    [
+      "R206",
+      "Full adapter regression in Chromium and Firefox",
+      "Tested",
+      "Synthetic page",
+      "Chromium passed 132 of 132 main checks and Firefox passed 130 of 132. Both Firefox non-fills passed in a focused rerun. N14 passed 6 of 8 in each browser. Focused controls also reproduced missing moving-field text. Those prompts refused approval and released nothing. The T15 analyzer passed 405 of 411 checks and flagged the older cross-origin wording expectation. The standard and double-density grids each recorded zero successful fills in 96 attempts per browser."
+    ],
+    [
+      "R207",
+      "Unsigned installer 0.7 and firmware 0.11 release built",
+      "Repeatable",
+      "Model",
+      "Both board images have verified program hashes and the expected firmware version. The setup drive uses 1 KiB clusters, contains the final installers and leaves 323584 bytes in the flash region. Both package check runs passed 19 tests. The archive also includes the browser extension."
+    ],
+    [
+      "R208",
+      "A failed backup save keeps the password change count",
+      "Repeatable",
+      "Model",
+      "The Go test blocks publication to a fixture destination. The firmware keeps the changes until the helper acknowledges the checked file digest. Firmware tests cover a wrong digest, a later password edit and duplicate acknowledgement."
+    ],
+    [
+      "R209",
+      "An interrupted restore can resume after the key commits",
+      "Repeatable",
+      "Model",
+      "The helper saves the catalogue journal before committing passwords. A failed extras read leaves the key empty. A reply dropped after commit leaves a receipt, and a restart followed by retry rebuilds the catalogue. The Bend gate passed."
+    ],
+    [
+      "R210",
+      "Backup verification requires proof of the enrolled device identity",
+      "Repeatable",
+      "Model",
+      "The helper refuses before sending the backup or recovery material if the proof does not verify. The simulated key and helper also complete the authenticated encrypted exchange."
+    ],
+    [
+      "R211",
+      "Restore applies exactly the file shown during preview",
+      "Repeatable",
+      "Model",
+      "A test replaces the source path with another valid backup after preview. The destination restores the password from the file shown during preview. The confirmation is single-use and the key checks the digest."
+    ],
+    [
+      "R212",
+      "The editor confirmation popup enables Write and reloads the result",
+      "Repeatable",
+      "Synthetic page",
+      "The published 0.6 installer reproduced the empty change list and disabled Write. The 0.7 extension showed the change, cancelled cleanly and then wrote and reloaded generation one. The test ran with an empty key and with a saved site in separate Chromium profiles."
+    ],
+    [
+      "R213",
+      "Both signed-update image readers accept firmware version 0.11",
+      "Repeatable",
+      "Model",
+      "Both board images passed the version and hash checks with the image reader and the vendor tool. The rebuilt images passed all 61 signed-update fixture tests."
     ]
   ]
 }

@@ -418,11 +418,12 @@
     const box = el('div', { class: 'bk-status', role: 'status', 'aria-live': 'polite' }, el('p', { text: 'Reading the backup status...' }));
     const paint = (answer, demo) => {
       const d = B.describe(answer);
-      box.replaceChildren(
+      // replaceChildren writes a null argument as the text "null", so only real nodes are passed (v0.7: key mode showed a stray "null" line)
+      box.replaceChildren(...[
         demo ? el('p', { class: 'note', text: 'Demo mode: these numbers are made up. Connect your key to see yours.' }) : null,
         el('p', { class: 'bk-head bk-' + d.kind, text: d.headline }),
         d.facts.length ? el('dl', { class: 'bk-facts' }, d.facts.map(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })])) : null,
-        d.next ? el('p', { text: d.next }) : null);
+        d.next ? el('p', { text: d.next }) : null].filter(Boolean));
     };
     if (keyInfo.mode === 'key') { Bridge.call('backupStatus').then(r => paint(r, false), () => paint(null, false)); }
     else paint(B.DEMO_ANSWER, true);
@@ -577,6 +578,12 @@
     const eff = V.effective(lastGood, ui.surface), E = eff.settings;
     if (hardErr) stage.append(el('div', { class: 'banner', text: 'One value is outside its limit. The preview shows your last valid settings until you fix it.' }));
     else if (!result.ok) stage.append(el('div', { class: 'banner', text: 'These settings break a rule. A real prompt would ignore them and use the shipped defaults. The preview shows them so you can see why.' }));
+    if (!CATALOGUE.length) {
+      stage.append(el('p', { text: 'Add a site to preview its approval prompt.' }));
+      $('#shade-cap').replaceChildren();
+      $('#notes').replaceChildren();
+      return;
+    }
     const shade = ensureShade(E.theme);
     const card = buildCard(E, shade);
     const wrap = el('div', { class: 'cardwrap' }, card); wrap.style.setProperty('--cw', ui.width === 'wide' ? '410px' : '300px');
@@ -743,8 +750,21 @@
     window.addEventListener('hashchange', routeScene);
     if (routeScene()) return;
     const start = () => { result = V.validate(S, SCHEMA); lastGood = clone(S); buildTabs(); buildToolbar(); buildPanel(); changed(); };
-    if (Bridge.available()) connect().then(ok => { if (!ok) loadDraft(); start(); });
-    else { loadDraft(); start(); }
+    const key = () => connect().then(ok => { if (ok) start(); });
+    if (Bridge.available()) {
+      connect().then(ok => { if (!ok) loadDraft(); start(); });
+    } else {
+      loadDraft();
+      start();
+      // The extension checks its editor address in the background before
+      // advertising the bridge. On reload that can finish after this script.
+      const bridge = new MutationObserver(() => {
+        if (!Bridge.available()) return;
+        bridge.disconnect();
+        key();
+      });
+      bridge.observe(document.documentElement, { attributes: true, attributeFilter: ['data-passkey-editor-bridge'] });
+    }
   }
   init();
   window.PKEditor = { get settings() { return S; }, validate: () => V.validate(S, SCHEMA) };

@@ -30,7 +30,7 @@
     'The recovery key. It is on your paper sheet only.',
   ];
 
-  const isInt = v => typeof v === 'number' && Number.isFinite(v) && Math.floor(v) === v && v >= 0 && v <= 0x7fffffff;
+  const isInt = v => typeof v === 'number' && Number.isFinite(v) && Math.floor(v) === v && v >= 0 && v <= 0xffffffff;
   const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 
   // describe(answer) -> { kind, headline, facts: [[label, value], ...], next: 'a sentence or empty' }
@@ -57,8 +57,8 @@
     const facts = [];
     const n = isInt(a.number) ? a.number : null;
     facts.push(['Newest backup number', n === null ? 'unknown' : String(n)]);
-    if (isDate(a.lastDate)) facts.push(['Last backup made on this PC', a.lastDate]);
-    else facts.push(['Last backup made on this PC', 'none yet']);
+    const local = isInt(a.lastLocalNumber) && isDate(a.lastDate) ? a.lastLocalNumber : null;
+    facts.push(['Last verified local backup', local === null ? 'unknown' : 'Number ' + local + ', ' + a.lastDate]);
     if (isInt(a.passwordChangesSince)) facts.push(['Saved password changes since the last backup', String(a.passwordChangesSince)]);
     if (a.sitesChangedSince === true) facts.push(['Site list or settings', 'changed since the last backup']);
     else if (a.sitesChangedSince === false) facts.push(['Site list or settings', 'the same as in the last backup']);
@@ -67,12 +67,12 @@
       kind: 'ready',
       headline: n === 0 ? 'A recovery key is set. No backup has been made yet.' : 'A recovery key is set.',
       facts,
-      next: n === 0 ? 'Make your first backup: run passkey backup create.' : stale ? 'Make a new backup: run passkey backup create.' : 'Nothing has changed since the last backup.',
+      next: n === 0 ? 'Make your first backup: run passkey backup create.' : stale ? 'Make a new backup: run passkey backup create.' : local !== null && local === n ? 'Nothing has changed since the last backup.' : 'Check which file you have in your backup folder.',
     };
   }
 
   // Demo mode: made up numbers, labelled as such in the page.
-  const DEMO_ANSWER = { supported: true, keySet: true, number: 3, lastDate: '2026-11-20', passwordChangesSince: 2, sitesChangedSince: true };
+  const DEMO_ANSWER = { supported: true, keySet: true, number: 3, lastLocalNumber: 3, lastDate: '2026-11-20', passwordChangesSince: 2, sitesChangedSince: true };
 
   return { COMMANDS, WHAT_IS_IN, WHAT_IS_NOT_IN, describe, DEMO_ANSWER };
 });
