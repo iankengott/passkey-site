@@ -80,7 +80,11 @@
   let result = V.validate(S, SCHEMA), lastGood = clone(S);
   const ui = { tab: 'colours', state: 'fill', variant: 'wrong', surface: 'browser', width: 'wide', site: 0, framed: false, get: false, update: true, reason: 'none', locks: false, shade: null, shadeKey: '', ledOne: false, imported: null };
   const DRAFT_KEY = 'pk-n39-draft';
-  function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ S, BASE })); } catch (e) { /* storage may be blocked */ } }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* storage may be blocked */ } }
+  function saveDraft() {
+    if (keyInfo.mode === 'key') return;
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ S, BASE })); } catch (e) { /* storage may be blocked */ }
+  }
   function loadDraft() {
     try {
       const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
@@ -727,7 +731,7 @@
     if (!r || r.error || r.errorCode || r.supported !== true) { toast(r && r.supported === false ? 'This key has no settings area (firmware 0.10 or later needed). Demo mode.' : 'The key did not answer. Demo mode.'); return false; }
     if (Array.isArray(r.sites)) { CATALOGUE.length = 0; for (const x of r.sites) CATALOGUE.push({ origin: x.origin, key: x.siteKey, accounts: x.accounts && x.accounts.length ? x.accounts : ['(account)'], used: '', date: '', nick: '' }); }
     S = withSites(r.document ? clone(r.document) : FACTORY(), false); BASE = clone(S); ui.shade = null; ui.site = 0;
-    describeKey(r); $('#chip-state').textContent = 'Checks: starting';
+    describeKey(r); clearDraft(); $('#chip-state').textContent = 'Checks: starting';
     return true;
   }
   async function afterWrite(res) {
