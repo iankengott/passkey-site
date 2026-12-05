@@ -342,7 +342,7 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "afee55c5f2de1632db19836500ab7f54b4a04aa01758719f2164c22677391fdc"
+    "sha256": "3147d504b4a99e6feda241f32c6853d5750ac2f2903417a37beb0125184bd926"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/schema-data.js",
@@ -407,7 +407,7 @@
   {
     "path": "analysis/demo-site/media/guides/images.json",
     "role": "Web-size copies of the guide pictures: source hashes, tool and sizes",
-    "sha256": "ab0f2a087fc15f876a18acb82eaba79ba1dff593305cd06fb05c76dab372a862"
+    "sha256": "8b7acea83d78cf4da3fec78e59f6a9a1e827a7c6840551e70f1beae2e9f9fb6d"
   },
   {
     "path": "analysis/n34-walkthroughs/screenshots/android/a16-01-main-unpaired.png",
@@ -550,39 +550,39 @@
     "sha256": "99a9cea9e0251e86a40e4d0926c4ee07803c85f1e9819fdd8c86f3854c0c1af0"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-01-download-with-curl.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-01-download-with-curl.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "fb546fd97667e81c154771da1f2650d0c6d06e56229c7327bfec538fa18c4cac"
+    "sha256": "ebd42d756066e95915e21f2761399c7fac5bc09a81100af45f9ef566b13ddc0d"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-02-install-prints-the-block.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-02-install-prints-the-block.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "668335c01d53ccebaf2325d9d035d19e52fcceeb82091155b7ac3512d988f217"
+    "sha256": "545fcd69a2d759b02976f2603aa99ab6fde6054f4769f94ce56047c17e0826fa"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-03-groups-after-log-in-again.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-03-groups-after-log-in-again.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "50d013041c0b276639d8a024b8c277ecc0a206706356fe84906ef1ba2791dbf5"
+    "sha256": "39b8a956647737ee36a9e2144028921ad8ac81d55b77a990d9f32239cdc61618"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-05-extension-loaded.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-05-extension-loaded.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "f55d2c19c8a5891a0ab0fcc8cb0f8d8deac72144c64f57dfb89823b6dff2bb77"
+    "sha256": "45330dc531750b6d4fb4260b857082ca5972001251ff9b9f531f2d1d1d006781"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-06-approval-box.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-06-approval-box.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "1846876b560b84472e85981b5fe49f5657bceebe53f99cfd1623c905bbf0d4b4"
+    "sha256": "629052477fa8cf47cc7f955ffa31648aa2d4a7c740d6c17d241969ea514df0df"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-07-filled-after-approval.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-07-filled-after-approval.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "3331676ea12c3dd4fe551a03508954aff094184864743dd00f46a62abfa4a775"
+    "sha256": "7262bff4c2076cf5c33c8ec147b8f58254a9357426ef165f53e5f122f715c14e"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/nixos/v06-08-uninstall.png",
+    "path": "analysis/n34-walkthroughs/screenshots/nixos/v07-08-uninstall.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "c4e959a83d618079f3689baf13d0475b51b174ffd321973f4d7022bdb62937d4"
+    "sha256": "41be2852557177a2fdfca9a05cf60fbdf9bcb94cc88d54f598b1e5d3bf5315c7"
   },
   {
     "path": "analysis/n34-walkthroughs/screenshots/settings/01-editor-key-mode-simulator-n39.png",
@@ -717,7 +717,7 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "8018eca8e5949725e6e3246377fce5fb4532d90a40ebc4bddeedbc71ebca815c"
+    "sha256": "009648641e0f7c106bcc73fc17aa7c7688db0ffdaa02c8b90f6acb0a4bef850d"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
