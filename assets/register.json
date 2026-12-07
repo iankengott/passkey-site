@@ -1,5 +1,5 @@
 {
-  "date": "2 December 2026",
+  "date": "7 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1477,6 +1477,62 @@
       "Repeatable",
       "Model",
       "Both board images passed the version and hash checks with the image reader and the vendor tool. The rebuilt images passed all 61 signed-update fixture tests."
+    ],
+    [
+      "R214",
+      "Firmware 0.12 encrypted vendor, FIDO and settings stores and migration from 0.11",
+      "Repeatable",
+      "Model",
+      "Firmware 0.12 encrypts vendor credentials, the native FIDO master and counter, and the settings partition using keys derived from a simulated per-device OTP root. First confirmed boot migrates 0.11 legacy records and scrubs plaintext sectors; trial boots stay read-only. Both unsigned RP2350 targets build cleanly. On the test host, all 11 host C test binaries pass in plain and ASan builds: unit 102, core 68 twice, backup 173 twice, FIDO 116 twice, settings 113 twice and setup 160 twice. The N37 at-rest suites pass 15 of 15, including plaintext dump scans and 257 torn journal erase states. Simulator and host tests only, not hardware; the test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R215",
+      "Firmware 0.12 power-cut safety and fail-closed rules on split stores",
+      "Repeatable",
+      "Model",
+      "Split stores write a distinct first-write marker 0x5A with slot bytes 0xFFFFFF00 during initial setup or migration and overwrite it with normal 0x01 records once both slots are populated. Blank sectors skip erase before programming. Single power cuts across fresh init, migration and steady-state saves recover cleanly under in-order programming and fail closed without data loss on out-of-order pages. Damaged established stores next to a blank peer fail closed and preserve flash instead of resetting or falling back to 0.11 legacy data. Verified on the test host by unit tests, N37 cut sweeps and Opus independent probes across 2,312 compatibility images and thousands of cut trials. The test host qualification applies: an unresolved memory error. Passkey-only faults are reported separately from whole-board faults and can be cleared by a passkey-only reset that leaves passwords and settings untouched; only the faulted-board recovery command may restore 0.11 passkeys. Double power cuts at the first write remain deferred as R5-4."
+    ],
+    [
+      "R216",
+      "Companion 0.8 encrypted catalogue and protected files on Linux Secret Service",
+      "Repeatable",
+      "Model",
+      "Companion 0.8 encrypts active and parked catalogues, restore journals, backup state, offer sites, settings cache and update state with AES-256-GCM under a key stored in Linux Secret Service. Browser-side catalogue copies are removed and extensions fetch live config through the native host. Switching keys reseals parked catalogues under their new path while rejecting cross-directory swaps. Locked-keyring uninstall refuses before removing files unless forced. On the test host in a private GNOME Keyring dbus session, Go helper tests pass 145 with 0 failures and 2 optional skips, and Windows cross-vet and test compilation pass. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R217",
+      "Crash-safe companion v0.7 to 0.8 upgrade and rollback on Linux",
+      "Repeatable",
+      "Model",
+      "Precheck validates legacy catalogues and compares pre-existing encrypted files before stopping the old signer. Upgrade disables systemd or desktop autostart, stages encrypted files as .enc.stage, fsyncs and durably swaps the binary, commits atomically and removes orphaned stage files. Safe mismatch wording avoids data deletion and parks empty downgrade catalogues aside. Rollback on pre-commit error restores the v0.7 record and restarts v0.7 only when the binary was not replaced. On the test host, 60 of 60 N32 installer tests pass including strace SIGKILL crash points, and Opus independent kill -9 sweeps passed all 723 points across systemd and desktop autostart with 0 failures. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R218",
+      "Key editor key mode leaves no draft or settings data in browser storage",
+      "Repeatable",
+      "Synthetic page",
+      "In key mode, the editor skips saving pk-n39-draft to localStorage and clears any prior draft on connect. All three shipped copies of the editor match byte for byte and the site source list matches the live copy. On the test host, TestEditorOnTheSimulator passes in headless Chrome with null draft fields after connect, edit and write, and zero UTF-8 or UTF-16LE matches for private site nicknames or hashes in the closed browser profile. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R219",
+      "Companion 0.8 encrypted storage and upgrade with real Windows DPAPI",
+      "Tested",
+      "Model",
+      "Windows DPAPI wrapping and AES-GCM migration passed under Wine 11.0 in Go tests on the test host. On 6 December a Windows 11 Home 26H2 VM on the test host ran the signed release candidate with the firmware simulator and offline fixtures: v0.7 to 0.8 upgrade with real DPAPI CurrentUser migration, offline signed update, kill recovery mid-upgrade and clean uninstall passed. The first run found the signer was not restarted after upgrade and --password-stdin kept a trailing CR; both were fixed and the retest passed. Real NTFS power loss and antivirus file locks remain untested. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R220",
+      "Firmware 0.12 encrypted stores, OTP root and power cuts on a real RP2350 board",
+      "Not tested",
+      "Model",
+      "All firmware 0.12 at-rest checks ran on the C host simulator with synthetic OTP data. Real RP2350 OTP provisioning and read locks, QMI flash translation, physical SPI NOR power cuts, out-of-order page programming and double-cut recovery remain untested on hardware."
+    ],
+    [
+      "R221",
+      "NixOS setup, fill, backup, restore, editor and uninstall with the v0.7 release file, simulated key",
+      "Tested",
+      "Synthetic page",
+      "NixOS v0.7 walk, 2 December 2026. NixOS 26.11pre with Plasma 6, SDDM and Chromium 155 in a test VM restored afterward from an offline snapshot with matching disk hashes. The signed v0.7 Linux release file, hash checked in the guest, with the firmware 0.11 simulator as the key (not hardware). 14 of 14 checkpoints passed: download and hash check, first install printing the configuration block, rebuild with the block, new login with the passkey group, device permissions for group members only, reinstall before Chromium first ran, pairing, loading the extension by hand, password fill on a local test form, a passkey-only entry with no fill prompt, encrypted backup, restore to a distinct simulated key, editor Write, and uninstall with the group and rule removed after a second rebuild. Firefox, flakes, Home Manager, the interactive uninstall prompt and a real board were not covered. The test host memory error qualification applies."
     ]
   ]
 }

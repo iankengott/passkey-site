@@ -2,7 +2,7 @@
   {
     "path": "analysis/test-register/register.json",
     "role": "Current result counts and verbatim register rows",
-    "sha256": "fd1e1bff6854c832621f49634456b802640ed805beb8abd833a9db5876883eae"
+    "sha256": "08e96eb725ca7a5bba5b6e717687af90275aaa0c7ddd82f5d60bc3f03a791a54"
   },
   {
     "path": "reports/Passkey feasibility paper - Revision 8.md",
@@ -717,12 +717,12 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "009648641e0f7c106bcc73fc17aa7c7688db0ffdaa02c8b90f6acb0a4bef850d"
+    "sha256": "40439ee502991d0fc97c6a99131064f77e94aac6723cae014630e5f8dcae04d4"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "a5dc0998904be0e5999d924f5acc671da086c712268a83f19de8ac66746a6ce3"
+    "sha256": "ae7070650b72bb58fff1b9a8162e610c9be00eb8ec96e8958d69775ef939ce35"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
