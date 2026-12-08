@@ -385,24 +385,24 @@
     "sha256": "2fc5447b9571867dc2f6ed1e1cb21759c71588821e3c82c8a901a0fa90e98b7e"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.8/SHA256SUMS",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/SHA256SUMS",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "38ee9208e3a29b9a982d0c8e5b5b3c4bc296aedfc63995e387da9f7633d3337b"
+    "sha256": "9c1a112006bf1c443b417f91769df23e1ed061250db5133501e66cf7033f9f04"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.8/index.json",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/index.json",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "d09f334e90c5011b8a571d7e32dca647de5d684e409b4c4a5d7be5335977932a"
+    "sha256": "537429be2b2a529089665de4cf56a4e43f600f00b0b23cf3406fbac326083c40"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.8/passkey-linux-amd64",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/passkey-linux-amd64",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "fb96b27db7029cc8367d928b1c92d594ee7b78a6bbeda93accf2664ada4a24d5"
+    "sha256": "d21eb82ae277606726541bcb1e5d8f7a43ac8e3a915ea0a15807841b9feb70ef"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.8/passkey-windows-amd64.exe",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/passkey-windows-amd64.exe",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "096dc4d5240aa00394a1234a2604098acb646ce754170f949cdaacacb55f245c"
+    "sha256": "44bdc3ca4adcd87b249ad4e1ecca767b080e9739574ce0210620b9f104e5e6eb"
   },
   {
     "path": "analysis/demo-site/media/guides/images.json",
@@ -717,16 +717,16 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "63f726299c0a51c67f28f630222a30a696839079b4afb87d4e894a3ade1b31e4"
+    "sha256": "10e4fe92c02cf04fbf484bf5d0f12ffa4a75ac16f97f0dbd48d511263c4d52ae"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "2a21adcc8d33d20ae631886904210c6f3dcacd3467fddc381e28797cb1dd4f76"
+    "sha256": "73ebcce631fe0736e79bf9f2fa116fe80b3a28f9e90a0d6983ede6a36a1d3529"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "70454af98dc10de2737f454a7aad2e250641a222543cd7938f672a88f4c427ad"
+    "sha256": "832c218e2d13da2aa84b74bbfd871277048c6afff52ccb05bf69822f9c338e3f"
   }
 ]
