@@ -5,11 +5,6 @@
     "sha256": "08e96eb725ca7a5bba5b6e717687af90275aaa0c7ddd82f5d60bc3f03a791a54"
   },
   {
-    "path": "reports/Passkey feasibility paper - Revision 8.md",
-    "role": "Study findings, architecture and limits, dated 22 October 2026",
-    "sha256": "f3473af57e15c29875369c3def1fd16bf9b363d72958614f6a2d52e2ec63b4e3"
-  },
-  {
     "path": "research_notes/Passkey project feasibility/n13-result.md",
     "role": "Scope and completion of card N13",
     "sha256": "e0a10d4e0d6119537a18a0ef43efc390315f6c6db7500e6e14423e814261436c"
@@ -382,7 +377,7 @@
   {
     "path": "analysis/demo-site/media/editor/site-frame.css",
     "role": "Site frame styles for the key editor page (N38 look, phone width)",
-    "sha256": "2fc5447b9571867dc2f6ed1e1cb21759c71588821e3c82c8a901a0fa90e98b7e"
+    "sha256": "32d48448b9ae65fa2b0cb7834412909d11a138bda5339f00a76ee6adb1898d2f"
   },
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/SHA256SUMS",
@@ -728,5 +723,60 @@
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
     "role": "Setup guide, the single source of the guide page",
     "sha256": "832c218e2d13da2aa84b74bbfd871277048c6afff52ccb05bf69822f9c338e3f"
+  },
+  {
+    "path": "analysis/demo-site/media/docs/docs.css",
+    "role": "Styles of the Docs pages, used with guides.css",
+    "sha256": "9953df5273988b0bf1116ff5068cfffadbf2f3613bd241fc7ba6a0df8f171878"
+  },
+  {
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/RELEASE-PUBLIC-KEY.hex",
+    "role": "Release public key, printed on the release check page",
+    "sha256": "9d70215b725b5e3e04064987fda17394702966b6bc1414356455c9f1d8795b78"
+  },
+  {
+    "path": "reports/Passkey feasibility paper - Revision 8.md",
+    "role": "Docs page docs/study.html, its single source",
+    "sha256": "f3473af57e15c29875369c3def1fd16bf9b363d72958614f6a2d52e2ec63b4e3"
+  },
+  {
+    "path": "analysis/v0.8-fixes/AT-REST-DESIGN.md",
+    "role": "Docs page docs/data-at-rest.html, its single source",
+    "sha256": "77dea308ff2377486d7bf350bced45f47091c563afd3a7f934165cf1bc852a7d"
+  },
+  {
+    "path": "analysis/backup-design/DESIGN.md",
+    "role": "Docs page docs/backup-design.html, its single source",
+    "sha256": "11307b9cf841bd7e1417f2127a294d0f43e748d259f1dc432b22ee6147c3bcf4"
+  },
+  {
+    "path": "analysis/backup-design/SECURITY-REVIEW-SOL.md",
+    "role": "Docs page docs/backup-review.html, its single source",
+    "sha256": "d67f90759163394762b36110c737bcae1a6a862d15624004d3dcffa5ba35e0d7"
+  },
+  {
+    "path": "analysis/n37-signed-updates/DESIGN.md",
+    "role": "Docs page docs/signed-updates.html, its single source",
+    "sha256": "59823e18ece5c54ae7ab78004c0fd011d7673381a68c5cbe3008e1f5849cb2ad"
+  },
+  {
+    "path": "analysis/n37-signed-updates/GEOMETRY.md",
+    "role": "Docs page docs/flash-layout.html, its single source",
+    "sha256": "8690b2260b5c14c4d5e594beae715465812389bc646ddac987571cde87d9b59a"
+  },
+  {
+    "path": "analysis/backup-design/FORMAT.md",
+    "role": "Docs page docs/backup-format.html, its single source",
+    "sha256": "5e6913a0e61a156e3fd8b4163c6a4f57da3e018e9a5dd5ff1e8abc181693e4e5"
+  },
+  {
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9-notes/RELEASE-NOTES-v0.9.md",
+    "role": "Docs page docs/release-notes-v0-9.html, its single source",
+    "sha256": "e953bc4495daf5bf40a9eae21daab2dadd8e0c4c173936c45c4773cfd2909d69"
+  },
+  {
+    "path": "analysis/demo-site/docs-src/VERIFY-RELEASE.md",
+    "role": "Docs page docs/verify-release.html, its single source",
+    "sha256": "9540244a1f631ac323f73eb37e7b7747c25a3a0e18008a0f4731872ff8edb25d"
   }
 ]
