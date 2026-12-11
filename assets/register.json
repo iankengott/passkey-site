@@ -286,7 +286,7 @@
       "Private PAM stack probe and access to /dev/uhid",
       "Repeatable",
       "Host software",
-      "G1: Linux-PAM 1.7.2 and pam_u2f 1.4.0 passed 8 checks in a private configuration with synthetic fallback modules. /dev/uhid is root owned mode 0600 and was refused for iank, also inside a user namespace. No virtual device was started"
+      "G1: Linux-PAM 1.7.2 and pam_u2f 1.4.0 passed 8 checks in a private configuration with synthetic fallback modules. /dev/uhid is root owned mode 0600 and was refused for the normal user account, also inside a user namespace. No virtual device was started"
     ],
     [
       "R40",
