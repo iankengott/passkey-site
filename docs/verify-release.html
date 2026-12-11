@@ -33,7 +33,7 @@
 <header class="top"><div class="top-in"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><span class="brand-word">Passkey<small>a one-person project</small></span></a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../compatibility.html">Compatibility</a><a href="../security.html">Security</a><a href="../docs.html" aria-current="page">Docs</a><a href="../editor/index.html">Edit key</a><a class="nav-buy" href="../store.html">Store</a></nav><div class="motion js-only"><button id="motion" type="button" aria-pressed="false" aria-describedby="motion-note"><span class="switch" aria-hidden="true"></span><span>Reduce motion</span></button><span id="motion-note" class="motion-note" hidden>Already reduced by your system setting.</span></div></div></header>
 <main id="main">
 <div class="page-head guide-head doc-head"><p class="eyebrow">Docs · How to</p><h1>Check a release yourself</h1><p class="lead">Check the signed release index with the public key, then check each download against it.</p>
- <p class="doc-note"><span class="doc-note-k">About this page</span> Written 10 December 2026 for release v0.9. The commands on this page were run against the signed v0.9 files.</p>
+ <p class="doc-note"><span class="doc-note-k">About this page</span> Updated 11 December 2026 for release v0.10. The commands on this page were run against the signed v0.10 files.</p>
  <p class="guide-meta"><a href="../docs.html">All docs</a>. <a href="../security.html#evidence">Test register</a>.</p></div>
 <div class="guide-layout">
  <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ol><li><a href="#what-the-release-key-signs">What the release key signs</a></li><li><a href="#the-public-key">The public key</a></li><li><a href="#download-the-files">1. Download the files</a></li><li><a href="#check-the-signature">2. Check the signature</a></li><li><a href="#check-the-date-and-sequence">3. Check the date and sequence</a></li><li><a href="#check-each-file-against-the-index">4. Check each file against the index</a></li><li><a href="#what-this-shows-and-what-it-does-not">What this shows, and what it does not</a></li></ol></details></nav>
@@ -50,10 +50,10 @@
 <p>The same key is in the file <code>RELEASE-PUBLIC-KEY.hex</code> on each release page, in the README of the release repository, and inside the installer and the firmware. A key downloaded from the same page as the files proves little by itself. Compare it with the copy on this page. The site build checks this copy against its own copy of the signed release.</p>
 <h2 id="download-the-files">1. Download the files<a class="anchor" href="#download-the-files" aria-label="Link to this section: 1. Download the files">#</a></h2>
 <p>Make an empty folder and run these commands in it:</p>
-<pre class="console" tabindex="0" role="region" aria-label="Console text"><code>curl -L -O https://github.com/iankengott/passkey-releases/releases/download/v0.9/index.json
-curl -L -O https://github.com/iankengott/passkey-releases/releases/download/v0.9/index.json.sig
-curl -L -O https://github.com/iankengott/passkey-releases/releases/download/v0.9/RELEASE-PUBLIC-KEY.hex</code></pre>
-<p>Add the installer or firmware file you want to check. The names are on the <a href="https://github.com/iankengott/passkey-releases/releases/tag/v0.9" rel="noopener">release page</a>.</p>
+<pre class="console" tabindex="0" role="region" aria-label="Console text"><code>curl -L -O https://github.com/iankengott/passkey-releases/releases/download/v0.10/index.json
+curl -L -O https://github.com/iankengott/passkey-releases/releases/download/v0.10/index.json.sig
+curl -L -O https://github.com/iankengott/passkey-releases/releases/download/v0.10/RELEASE-PUBLIC-KEY.hex</code></pre>
+<p>Add the installer or firmware file you want to check. The names are on the <a href="https://github.com/iankengott/passkey-releases/releases/tag/v0.10" rel="noopener">release page</a>.</p>
 <h2 id="check-the-signature">2. Check the signature<a class="anchor" href="#check-the-signature" aria-label="Link to this section: 2. Check the signature">#</a></h2>
 <p>You need Python 3 and the <code>cryptography</code> package. On Debian it is <code>python3-cryptography</code>. Elsewhere, <code>pip install cryptography</code> works. Run this in the same folder:</p>
 <pre class="console" tabindex="0" role="region" aria-label="Console text"><code>python3 - &lt;&lt;'EOF'
@@ -67,7 +67,7 @@ print('index.json signature OK')
 EOF</code></pre>
 <p>It prints <code>index.json signature OK</code>. A changed index, signature or key stops it with an error: <code>InvalidSignature</code> for a bad signature, or <code>not the Passkey release key</code> for a different key.</p>
 <h2 id="check-the-date-and-sequence">3. Check the date and sequence<a class="anchor" href="#check-the-date-and-sequence" aria-label="Link to this section: 3. Check the date and sequence">#</a></h2>
-<p>Open <code>index.json</code>. For release v0.9, <code>seq</code> is 7 and <code>expires</code> is 1828298717, which is 8 December 2027 UTC. A later release has a higher sequence number. An index past its expiry date is refused by the installer, so check your computer's clock if the installer reports an expired index.</p>
+<p>Open <code>index.json</code>. For release v0.10, <code>seq</code> is 8 and <code>expires</code> is 1828534866, which is 11 December 2027 UTC. A later release has a higher sequence number. An index past its expiry date is refused by the installer, so check your computer's clock if the installer reports an expired index.</p>
 <h2 id="check-each-file-against-the-index">4. Check each file against the index<a class="anchor" href="#check-each-file-against-the-index" aria-label="Link to this section: 4. Check each file against the index">#</a></h2>
 <p>This prints <code>OK</code> for each listed file that is in the folder and matches its size and hash:</p>
 <pre class="console" tabindex="0" role="region" aria-label="Console text"><code>python3 - &lt;&lt;'EOF'

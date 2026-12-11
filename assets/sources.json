@@ -380,24 +380,24 @@
     "sha256": "32d48448b9ae65fa2b0cb7834412909d11a138bda5339f00a76ee6adb1898d2f"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/SHA256SUMS",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/SHA256SUMS",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "9c1a112006bf1c443b417f91769df23e1ed061250db5133501e66cf7033f9f04"
+    "sha256": "08bb7350429ce727720e66cde975329942fce6741186624652c7a59a0dbd4f65"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/index.json",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/index.json",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "537429be2b2a529089665de4cf56a4e43f600f00b0b23cf3406fbac326083c40"
+    "sha256": "338de342e1e6942f15801713535e5864e100e377262a37b8c4a3ed8aa9fcd025"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/passkey-linux-amd64",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/passkey-linux-amd64",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "d21eb82ae277606726541bcb1e5d8f7a43ac8e3a915ea0a15807841b9feb70ef"
+    "sha256": "2dd952c95404291b1fded710f59f92d46e21fe9d55f51c88f0c4117361561fa8"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/passkey-windows-amd64.exe",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/passkey-windows-amd64.exe",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "44bdc3ca4adcd87b249ad4e1ecca767b080e9739574ce0210620b9f104e5e6eb"
+    "sha256": "fae5fbc02319d4da5e5b006d1679f37a131871bb9d59c8bdc9d52f9713517144"
   },
   {
     "path": "analysis/demo-site/media/guides/images.json",
@@ -712,17 +712,17 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "10e4fe92c02cf04fbf484bf5d0f12ffa4a75ac16f97f0dbd48d511263c4d52ae"
+    "sha256": "35ee4dcd1ef30408928e1152242773bcc46c1307789c24df3f69ecd571338952"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "73ebcce631fe0736e79bf9f2fa116fe80b3a28f9e90a0d6983ede6a36a1d3529"
+    "sha256": "0afa40580c4548e915f28c05c15a37d6a9276ee0c91d3d24f32ea04bec1fdfb4"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "832c218e2d13da2aa84b74bbfd871277048c6afff52ccb05bf69822f9c338e3f"
+    "sha256": "cb559638cdf59bf527e1d045a996a8d3e1f269f1a1d71835ff66330b639f39eb"
   },
   {
     "path": "analysis/demo-site/media/docs/docs.css",
@@ -730,7 +730,7 @@
     "sha256": "9953df5273988b0bf1116ff5068cfffadbf2f3613bd241fc7ba6a0df8f171878"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.9/RELEASE-PUBLIC-KEY.hex",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/RELEASE-PUBLIC-KEY.hex",
     "role": "Release public key, printed on the release check page",
     "sha256": "9d70215b725b5e3e04064987fda17394702966b6bc1414356455c9f1d8795b78"
   },
@@ -770,6 +770,11 @@
     "sha256": "5e6913a0e61a156e3fd8b4163c6a4f57da3e018e9a5dd5ff1e8abc181693e4e5"
   },
   {
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10-notes/RELEASE-NOTES-v0.10.md",
+    "role": "Docs page docs/release-notes-v0-10.html, its single source",
+    "sha256": "01aa37266c5313fa0e12028ed006dd036eab7b64eb4683fa55b360b46237360d"
+  },
+  {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.9-notes/RELEASE-NOTES-v0.9.md",
     "role": "Docs page docs/release-notes-v0-9.html, its single source",
     "sha256": "e953bc4495daf5bf40a9eae21daab2dadd8e0c4c173936c45c4773cfd2909d69"
@@ -777,6 +782,6 @@
   {
     "path": "analysis/demo-site/docs-src/VERIFY-RELEASE.md",
     "role": "Docs page docs/verify-release.html, its single source",
-    "sha256": "9540244a1f631ac323f73eb37e7b7747c25a3a0e18008a0f4731872ff8edb25d"
+    "sha256": "e274a8ffdb5a63e92ab0d9298140c9d7bdc6587a56677c7638604535958570c2"
   }
 ]
