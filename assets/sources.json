@@ -110,29 +110,9 @@
     "sha256": "12ff16c9dcee57cc5ef62ab6b48499e18dc13f2c4599a69af334447ca70b93d0"
   },
   {
-    "path": "analysis/test-register/n19-prompt-build/results/screens/chromium-wording-fill-prompt.png",
-    "role": "Real N19 local fixture screenshot, Chromium",
-    "sha256": "92937fe551eb404dcfc852b7dc5b321d352334c385cab0e686fa1a7a31193813"
-  },
-  {
-    "path": "analysis/test-register/n19-prompt-build/results/screens/firefox-wording-fill-prompt.png",
-    "role": "Real N19 local fixture screenshot, Firefox",
-    "sha256": "92a2b6649862c974cbad3e8d374b828dba260e71f373530c21a1a9da1661b0c4"
-  },
-  {
-    "path": "analysis/linux-login-followup/evidence/reruns/20261023-005854/cold-key-01-context.png",
-    "role": "Historical N7 NixOS KDE VM screenshot, 23 October, before N20",
-    "sha256": "b5d865ed26138fa1fc5fcfc4acfee5e41406f9f451d43f49e0c4ebbb54c76306"
-  },
-  {
-    "path": "analysis/windows-login/evidence/t7/assertion-mock-prompt.png",
-    "role": "Historical T7 Windows passkey mock approval, before N18 and N21",
-    "sha256": "6cf75ff921c3e18ca023dfa12526d698b64bd2f5a7c3027ef23ddd259bc61bbd"
-  },
-  {
     "path": "analysis/demo-site/media/captures/manifest.json",
     "role": "WebP conversion record for the heavy screenshots: source hashes, tool and sizes",
-    "sha256": "1ab22cbe76046c4c744d496760f9fd63ef11fadedb5fde0073984f44da47cf24"
+    "sha256": "acaa4aaef9c67a66cf8c6ec58809618cf66b7a036b68747a9fa6702064344fe8"
   },
   {
     "path": "analysis/linux-login-followup/evidence/reruns/20261023-005854/g-lock-key-01-typed.png",
@@ -193,6 +173,46 @@
     "path": "analysis/demo-site/media/captures/windows-login.webp",
     "role": "Historical N17 Windows 11 Pro VM screenshot, before N21; WebP copy at the same pixel size",
     "sha256": "eac9aba5838af2318dda5faf4701757e6a4c5cee6d8ba2c432f028a48de91b53"
+  },
+  {
+    "path": "analysis/test-register/n19-prompt-build/results/screens/chromium-wording-fill-prompt.png",
+    "role": "Real N19 local fixture screenshot, Chromium",
+    "sha256": "92937fe551eb404dcfc852b7dc5b321d352334c385cab0e686fa1a7a31193813"
+  },
+  {
+    "path": "analysis/demo-site/media/captures/browser-prompt.webp",
+    "role": "Real N19 local fixture screenshot, Chromium; WebP copy at the same pixel size",
+    "sha256": "b776b104b12731eee21392335b1e4c917ac645773f7e20f929b3213a2033538c"
+  },
+  {
+    "path": "analysis/test-register/n19-prompt-build/results/screens/firefox-wording-fill-prompt.png",
+    "role": "Real N19 local fixture screenshot, Firefox",
+    "sha256": "92a2b6649862c974cbad3e8d374b828dba260e71f373530c21a1a9da1661b0c4"
+  },
+  {
+    "path": "analysis/demo-site/media/captures/firefox-prompt.webp",
+    "role": "Real N19 local fixture screenshot, Firefox; WebP copy at the same pixel size",
+    "sha256": "1c861a8b2342449cf1012ccd09c9e443e5f5db9504e2c9366d137105d243934a"
+  },
+  {
+    "path": "analysis/linux-login-followup/evidence/reruns/20261023-005854/cold-key-01-context.png",
+    "role": "Historical N7 NixOS KDE VM screenshot, 23 October, before N20",
+    "sha256": "b5d865ed26138fa1fc5fcfc4acfee5e41406f9f451d43f49e0c4ebbb54c76306"
+  },
+  {
+    "path": "analysis/demo-site/media/captures/linux-login.webp",
+    "role": "Historical N7 NixOS KDE VM screenshot, 23 October, before N20; WebP copy at the same pixel size",
+    "sha256": "cf614f8dac4b4a164ff23260cff3bbe39ece71c726b190e5939c0fe9f6d18eae"
+  },
+  {
+    "path": "analysis/windows-login/evidence/t7/assertion-mock-prompt.png",
+    "role": "Historical T7 Windows passkey mock approval, before N18 and N21",
+    "sha256": "6cf75ff921c3e18ca023dfa12526d698b64bd2f5a7c3027ef23ddd259bc61bbd"
+  },
+  {
+    "path": "analysis/demo-site/media/captures/windows-passkey.webp",
+    "role": "Historical T7 Windows passkey mock approval, before N18 and N21; WebP copy at the same pixel size",
+    "sha256": "509af3f292459b7c6cfbc94b51fae1ea67ceeb2c1d284d8601cfa8ef0756b89f"
   },
   {
     "path": "analysis/prompt-design/index.html",
@@ -772,7 +792,7 @@
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.10-notes/RELEASE-NOTES-v0.10.md",
     "role": "Docs page docs/release-notes-v0-10.html, its single source",
-    "sha256": "01aa37266c5313fa0e12028ed006dd036eab7b64eb4683fa55b360b46237360d"
+    "sha256": "9ea5d996bf08e1fe2a9326f4ae8641f76e2ccad7f2b228ec90f75f15a8183fa3"
   },
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.9-notes/RELEASE-NOTES-v0.9.md",

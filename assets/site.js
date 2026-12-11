@@ -484,4 +484,11 @@
   applyMotion();
   root.classList.add('enhanced');
   revealTarget();
+
+  // N70. The pixel hero is the largest download and the still pictures already stand in for it, so it is asked for after the page has loaded.
+  const hero = $('px-hero');
+  if (hero && hero.dataset.script) {
+    const start = () => document.head.appendChild(Object.assign(document.createElement('script'), { src: hero.dataset.script }));
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  }
 })();
