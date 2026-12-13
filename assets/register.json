@@ -1,5 +1,5 @@
 {
-  "date": "12 December 2026",
+  "date": "13 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -146,7 +146,7 @@
       "Choosing among several accounts for one destination",
       "Not tested",
       "Document",
-      "Explicit choice among three accounts filled correctly on local fixtures in T10. Automatic choice is Not tested and needs a policy decision"
+      "Explicit choice among three accounts filled correctly on local fixtures in T10. Automatic guessing stays out. The 13 December decision adds an owner set default for each site, tested in R239"
     ],
     [
       "R20",
@@ -272,7 +272,7 @@
       "Destination checks refuse lookalike origins, subdomains, Punycode impostors, HTTP, other ports, stale documents, changed form actions and replaced frames",
       "Repeatable",
       "Synthetic page",
-      "T10: 111 ordinary trials gave 33 expected fills, 78 refusals and zero direct wrong fills. Frame policies disagree between exact origin equality and matching ancestors, so G6 is open"
+      "T10: 111 ordinary trials gave 33 expected fills, 78 refusals and zero direct wrong fills. Frame policies disagree between exact origin equality and matching ancestors, which the 13 December G6 decision settled as Policy C+, tested in R238"
     ],
     [
       "R38",
@@ -1603,6 +1603,76 @@
       "Tested",
       "Model",
       "12 December 2026 on the main computer (read-only audit). All 8 live editor static assets matched repo copies by SHA-256 and all 6 Node suites passed (232 checks). Audit reproduced 2 High findings (H1: silent 80-row confirmation diff truncation hiding wording fields and hidden array reordering; H2: closing confirmation window with X stalls extension queue 180 s), 3 Medium (M1: U+00AD soft hyphen bypasses address check across all three validators; M2: shared GitHub Pages origin; M3: tab URL check without frameId 0) and 5 Low (L1 to L5). Fixes for H1, H2, M1, M3, L1, L2, L4 and L5 shipped in release v0.11 (13 December 2026); M2 and L3 remain open and wait for the owner."
+    ],
+    [
+      "R232",
+      "Signed release v0.11 (companion 0.11, firmware 0.11, index seq 9), pinned toolchain and live self-update",
+      "Tested",
+      "Model",
+      "13 December 2026. Companion 0.11 ships the persistent native messaging port with a per request timeout and the key editor audit fixes. Built from 1b6f75e8a with Go 1.24.4, zopfli, picotool, xz, Arm GCC and pico-sdk pinned; v0.10 rebuilds byte for byte with the pins. Opus rebuilt every hash and said sign with notes. The Windows 11 Home VM run used the first 0.11 build, before the key editor fixes. Signed index sequence 9 (expires 13 December 2027) keeps firmware 0.11. Published v0.11 (12 assets): all 11 downloaded hashes matched and the signature verified. Published 0.10 self-updated to 0.11 from GitHub on Linux with a simulated key; Windows self-update not run. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R233",
+      "Approval prompt on Chrome 159 at display scaling and page zoom",
+      "Tested",
+      "Synthetic page",
+      "13 December 2026 on the main computer, private Xvfb with real browser scaling, not a physical HiDPI panel. Companion 0.11 passed 60 of 60 design and 21 of 21 flow cases at 100, 105, 125, 150 and 200 percent. Browser zoom below 100 percent refused every fill in 0.10 and 0.11 (PromptWitnessMissing, fails closed). Listed as a known issue in the v0.11 release notes; the fix is R234."
+    ],
+    [
+      "R234",
+      "Approval prompt at browser zoom below 100 percent and under page CSS zoom",
+      "Repeatable",
+      "Synthetic page",
+      "13 December 2026 on the main computer, private Xvfb. The prompt renders 1:1 below 100 percent zoom; the screenshot pixel audit is unchanged. All 7 zoom matrix points passed 30 of 30 design and 21 of 21 flow cases on Chrome 159 and Chromium 143. Page CSS zoom or ancestor scaling is refused on both. Fixed in source, ships in the next release; not in v0.11."
+    ],
+    [
+      "R235",
+      "Firmware parser fuzzing with libFuzzer, minimised corpora and coverage",
+      "Tested",
+      "Model",
+      "12 and 13 December 2026 on the main computer (clang, ASan and UBSan). Six harnesses, 570,119,910 executions, 0 crashes or sanitizer reports. Follow up minimised the corpora to 1,264 inputs, measured llvm-cov coverage (84.71 percent of the store source lines) and reran the store harness on the R5-4 store code with 0 crashes. No real RP2350 hardware."
+    ],
+    [
+      "R236",
+      "Opt-in KDE lock screen layout integration (D35)",
+      "Tested",
+      "Model",
+      "13 December 2026. Packaged the two property Plasma 6.8.0 lock screen change with a version check, stock fallback and clean uninstall. 8 of 8 unit, 4 of 4 installer hook and 53 of 53 installer checks passed. A fresh NixOS Plasma 6.8.0 VM on the test host at 1920 by 1080 passed the fallback, install, 13 of 13 X42 checks and uninstall with a mock signer. Other Plasma versions, smaller screens and higher scaling are not validated. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R237",
+      "SDDM theme installs the key settings script wherever the greeter file goes",
+      "Repeatable",
+      "Model",
+      "13 December 2026. Three install lists missed the file, so the greeter card failed to load. A static import check (3 of 3) now covers all five install locations and runs in the fast tier. A fresh NixOS VM on the test host loaded the greeter with no QML import error and accepted a keyboard approval with a mock signer. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R238",
+      "Frame rule Policy C+: https frames and ancestors, one Allow click for each new cross origin parent (G6)",
+      "Repeatable",
+      "Synthetic page",
+      "13 December 2026. Shipped in the extension source and checked again by the helper, which refuses http parents and saves a new parent only after the key press succeeds. Node policy tests 9 of 9, T17 cross origin frame cases 10 of 10 on Chromium 143, Chrome 159 and Firefox 158, T15 with the Policy C+ changes applied to scratch copies 227 of 227 Chromium and 188 of 188 Firefox functional checks. Not in v0.11; ships in the next release. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R239",
+      "Owner set default account for each site (G4)",
+      "Repeatable",
+      "Synthetic page",
+      "13 December 2026. Defaults live in the encrypted PC catalogue, set and cleared from the command line; the prompt preselects and still needs Approve. Node tests 8 of 8, Go helper suite with race checks 210 passed and 2 skipped, T17 30 of 30 design and 21 of 21 flow cases on Chromium 143 and Firefox 158, Firefox browser check 3 of 3. Defaults are not in key backups. Windows not tested. Not in v0.11; ships in the next release. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R240",
+      "Firmware 0.12 store survives two power cuts at the first write (R5-4)",
+      "Repeatable",
+      "Model",
+      "12 December 2026 on the test host. In order double cuts at the first write recover: 0 faults in the Opus grid of 105,840 trials. A torn first record in slot 1 no longer blocks 0.11 passkey recovery (108 of 108). Out of order page programming still fails closed for multi page records. Firmware 0.12 is unsigned; real board cuts are R220. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R241",
+      "Firmware size cut with newlib-nano and an empty panic handler at -O3 (N43)",
+      "Tested",
+      "Model",
+      "12 December 2026 on the test host. Saves 5,560 bytes on each board build. Two builds were byte identical and all 15 host C test binaries passed plain and ASan. Built with Arm GCC 15.3.1, not the release pin. -Os stays out. Real board behaviour is not tested. The test host qualification applies: an unresolved memory error."
     ]
   ]
 }
