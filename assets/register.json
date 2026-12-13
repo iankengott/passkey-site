@@ -1,5 +1,5 @@
 {
-  "date": "7 December 2026",
+  "date": "12 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -209,7 +209,7 @@
       "Linux disk unlock through systemd-cryptenroll, using a key without a PIN",
       "Not tested",
       "Document",
-      "Optional feature. Documented options only"
+      "Optional feature, out of version 1 under D6. 12 December 2026 research confirmed systemd-cryptenroll supports PIN-free touch-only LUKS2 unlock, but strictly requires CTAP2 hmac-secret, which firmware 0.11 and 0.12 do not implement."
     ],
     [
       "R29",
@@ -244,7 +244,7 @@
       "Firmware update, signature check and recovery",
       "Not tested",
       "Document",
-      "Design only"
+      "Design only in the study. Built and simulator tested in N37, see R152 and R159. Real chip update and recovery remain Not tested, see R153."
     ],
     [
       "R34",
@@ -258,7 +258,7 @@
       "Protection of stored keys against extraction",
       "Not tested",
       "Document",
-      "Design only"
+      "Design and research only (G5). 12 December 2026 research mapped RP2350 A4 security (fixes A2 glitching; FIB/PVC antifuse readout and Sep 2026 ~$250k laser fault injection on DEBUGEN remain unfixed) and recommended Option A (A4 silicon, firmware 0.12 OTP root, ROM signed boot and debug disable) with honest threat limits. Hardware lockdown and extraction checks remain untested; see R214, R215 and R220."
     ],
     [
       "R36",
@@ -916,7 +916,7 @@
       "N41 physical-board approval at the SDDM PC login screen",
       "Not tested",
       "Model",
-      "Real greeter with simulated board is now Tested (R140). Physical USB/press/LED/timing and greeter ACL plus press-free key deletion remain open; no Hardware evidence."
+      "Real greeter with simulated board is now Tested (R140). Press-free key and password deletion were closed in simulation (R145, R168). Physical USB/press/LED/timing and greeter ACL remain open; no Hardware evidence."
     ],
     [
       "R134",
@@ -1126,7 +1126,7 @@
       "N32 installer on real systems: real Windows, real Chrome, pkexec, udev and GitHub HTTPS",
       "Not tested",
       "Model",
-      "Only fakes, simulators and Wine ran. Open: the installer and uninstall on a real Windows install (including SmartScreen, since no Windows code signing certificate is planned), a real Chrome loading the extension, real pkexec and udev, real package managers for the curl prompt, and the download over real HTTPS from GitHub. The old trial uses the same folder, ~/.local/share/passkey-trial, so it must be removed before the installer runs on the main PC. No macOS installer exists."
+      "Debian and Windows 11 Home VMs exercised real pkexec, Chrome, SmartScreen, DPAPI and uninstall with simulated keys (R173, R175, R181, R184, R185, R205, R219), and published 0.9 self-updated to 0.10 over GitHub HTTPS (R227). The old trial was removed from the main PC on 25 November. Open: non-VM physical Windows and Linux PCs, real package managers for the curl prompt, and a real board. No macOS installer exists."
     ],
     [
       "R164",
@@ -1189,7 +1189,7 @@
       "Firmware 0.10 and installer 0.5 follow-up suites",
       "Not tested",
       "Model",
-      "Wine, PAM, SDDM, login-gaps, Chromium end-to-end and installer suites were skipped. The N14/N19 adapter regression is owed after changes to the approval card and its background script. The Bend law gate last ran before D43 and has not been rerun since. Six setup-drive checks need mtools, fsck.fat or 7-Zip, which were absent on the test host. A version build step must run before the installer suites on the main computer. Physical settings writes, safe mode and first flash also remain open."
+      "Most suites skipped after D43 have since run and passed: Bend law gate, setup-drive tools, Wine installer, Chromium end-to-end and N14/N19 adapter regressions (R190, R194, R204, R205, R206, R222). Still open: settings-aware SDDM prompt, main computer login-screen/PAM/udev checks, physical settings writes, safe mode and first flash on a real board."
     ],
     [
       "R173",
@@ -1427,7 +1427,7 @@
       "Full adapter regression in Chromium and Firefox",
       "Tested",
       "Synthetic page",
-      "Chromium passed 132 of 132 main checks and Firefox passed 130 of 132. Both Firefox non-fills passed in a focused rerun. N14 passed 6 of 8 in each browser. Focused controls also reproduced missing moving-field text. Those prompts refused approval and released nothing. The T15 analyzer passed 405 of 411 checks and flagged the older cross-origin wording expectation. The standard and double-density grids each recorded zero successful fills in 96 attempts per browser."
+      "Chromium passed 132 of 132 main checks and Firefox passed 130 of 132. Both Firefox non-fills passed in a focused rerun. N14 passed 6 of 8 in each browser. Focused controls also reproduced missing moving-field text. Those prompts refused approval and released nothing. The T15 analyzer passed 405 of 411 checks and flagged the older cross-origin wording expectation. The standard and double-density grids each recorded zero successful fills in 96 attempts per browser. Follow-up fixes for N64, N65 and N66 are recorded in R222."
     ],
     [
       "R207",
@@ -1490,7 +1490,7 @@
       "Firmware 0.12 power-cut safety and fail-closed rules on split stores",
       "Repeatable",
       "Model",
-      "Split stores write a distinct first-write marker 0x5A with slot bytes 0xFFFFFF00 during initial setup or migration and overwrite it with normal 0x01 records once both slots are populated. Blank sectors skip erase before programming. Single power cuts across fresh init, migration and steady-state saves recover cleanly under in-order programming and fail closed without data loss on out-of-order pages. Damaged established stores next to a blank peer fail closed and preserve flash instead of resetting or falling back to 0.11 legacy data. Verified on the test host by unit tests, N37 cut sweeps and Opus independent probes across 2,312 compatibility images and thousands of cut trials. The test host qualification applies: an unresolved memory error. Passkey-only faults are reported separately from whole-board faults and can be cleared by a passkey-only reset that leaves passwords and settings untouched; only the faulted-board recovery command may restore 0.11 passkeys. Double power cuts at the first write remain deferred as R5-4."
+      "Split stores write a distinct first-write marker 0x5A with slot bytes 0xFFFFFF00 during initial setup or migration and overwrite it with normal 0x01 records once both slots are populated. Blank sectors skip erase before programming. Single power cuts across fresh init, migration and steady-state saves recover cleanly under in-order programming and fail closed without data loss on out-of-order pages. Damaged established stores next to a blank peer fail closed and preserve flash instead of resetting or falling back to 0.11 legacy data. Verified on the test host by unit tests, N37 cut sweeps and Opus independent probes across 2,312 compatibility images and thousands of cut trials. Passkey-only faults are reported separately from whole-board faults and can be cleared by a passkey-only reset that leaves passwords and settings untouched; only the faulted-board recovery command may restore 0.11 passkeys. Passes 10 and 11 fixed Opus rechecks 8 and 9, including pkb_store_reset matching load_split_sectors (pkb_fido_test 155 of 155 plain and ASan in Opus recheck 10). The test host qualification applies: an unresolved memory error. Double power cuts at the first write remain deferred as R5-4."
     ],
     [
       "R216",
@@ -1533,6 +1533,76 @@
       "Tested",
       "Synthetic page",
       "NixOS v0.7 walk, 2 December 2026. NixOS 26.11pre with Plasma 6, SDDM and Chromium 155 in a test VM restored afterward from an offline snapshot with matching disk hashes. The signed v0.7 Linux release file, hash checked in the guest, with the firmware 0.11 simulator as the key (not hardware). 14 of 14 checkpoints passed: download and hash check, first install printing the configuration block, rebuild with the block, new login with the passkey group, device permissions for group members only, reinstall before Chromium first ran, pairing, loading the extension by hand, password fill on a local test form, a passkey-only entry with no fill prompt, encrypted backup, restore to a distinct simulated key, editor Write, and uninstall with the group and rule removed after a second rebuild. Firefox, flakes, Home Manager, the interactive uninstall prompt and a real board were not covered. The test host memory error qualification applies."
+    ],
+    [
+      "R222",
+      "Adapter reason line (N65), T15 analyzer (N66) and dense Firefox fills (N64)",
+      "Repeatable",
+      "Synthetic page",
+      "7 December 2026 on the test host with local pages and a mock signer. Re-verified N65 (883f439c5) and N66 (341169157): N14 reason cases passed 9 of 9 in Chromium and 9 of 9 in Firefox (before revert: 7 of 9 each), T15 analyzer passed 411 of 411 checks on 206 of 206 browser cases, and 20 Firefox flow reruns on D03, D22 and D30 passed 120 of 120 including 60 double-density fills. Shipped in companion 0.8 and later extension ZIPs. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R223",
+      "Key settings restore, combined restore overrides and Windows backup rename publication (N69)",
+      "Repeatable",
+      "Model",
+      "7 December 2026 on the test host. Simulator tests (156 Go tests, 173 C backup, 113 C settings) verified key settings restore end to end, --skip-settings, refused settings press keeping passwords, resumed restore, and --new-key plus --allow-older combinations; fixed three restore bugs (settings wording, second-press notice, sites-only baseline). Windows 11 Home VM (11 of 11) confirmed NTFS rename publication via MoveFileExW with no hard link, refusal on existing name, and inherited user/SYSTEM/Administrators ACL in the default folder. Restored settings stay confirmed after the second press (owner, 7 December). The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R224",
+      "Signed release v0.8 (companion 0.8, firmware 0.11, index seq 6) and live check",
+      "Tested",
+      "Model",
+      "8 December 2026. Companion 0.8 rebuilt reproducibly at 4bbb97aeb, retested in Windows 11 Home VM 17 of 17 (real DPAPI migration, signer restart, backup and restore, uninstall), and cleared by Opus recheck 10. Signed index sequence 6 (expires 7 December 2027) keeps firmware 0.11. Published to iankengott/passkey-releases as v0.8 (12 assets); all 11 downloaded hashes matched SHA256SUMS and the index signature verified. Site and guides bumped to v0.8 (passkey-site ec2b5ce)."
+    ],
+    [
+      "R225",
+      "Signed release v0.9 (companion 0.9, firmware 0.11, index seq 7) and relative-root fixes",
+      "Tested",
+      "Model",
+      "8 December 2026. Companion 0.9 from 689ae0575 fixed R10 relative-root upgrades, restore messages and Opus recheck F1, F2 and F4 findings. Byte-identical test host builds verified by Opus; installer tests 63 of 63, Linux Go tests 198 pass and 2 skip, Windows 11 Home VM 20 of 20, Opus recheck 2 said ship with notes. Signed index sequence 7 (expires 8 December 2027) keeps firmware 0.11. Published 0.8 self-updated to 0.9 from a local copy. Published v0.9 (12 assets): all 11 downloaded hashes matched and signature verified. Site on v0.9 (passkey-site 694dc74)."
+    ],
+    [
+      "R226",
+      "Microsoft Defender default-settings check on v0.9 (N51) and companion nits N2, N3, F3",
+      "Tested",
+      "Model",
+      "10 December 2026 on the test host. Windows 11 Home VM with Defender at default settings (definitions 1.465.37.0, automatic sample upload on) uploaded the published v0.9 Windows program (event 2050) and reported 0 detections after 22 minutes and repeated scans; SmartScreen still warns for an unsigned program. Key editor source published under Apache 2.0 at iankengott/passkey-key-editor (144 tests pass). Companion nits N2, N3 and F3 fixed in source (Go 202 pass, installer 63 of 63, Wine 10 of 10). The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R227",
+      "Signed release v0.10 (companion 0.10, lighter extension script, smaller helper, NTFS path matching) and live GitHub self-update",
+      "Tested",
+      "Model",
+      "11 December 2026. Companion 0.10 ships the X70 every-page add-chip script optimization (11 to 13 ms down to 0.05 ms or less per 10,000 page changes; add-chip 92/92, sign-in 73/73), smaller Go helper using its own JSON, Ed25519 and SHA-256 in backups (479,232 B smaller Linux, 497,664 B Windows, 315,392 B more drive space), NTFS-style Windows path matching, and N2, N3, F3 fixes. Byte-identical test host builds matched by Opus; installer 64/64, release server 23/23, release program 13/13, Wine installer 9/9, fast sweep 27 steps, Windows 11 Home VM 37/37, Opus pre-signing check said sign with notes. Signed index sequence 8 (expires 11 December 2027) keeps firmware 0.11. Published v0.10 (12 assets): all 11 downloaded hashes matched, signature verified, and published 0.9 self-updated to 0.10 from GitHub. Site and guides on v0.10 (passkey-site 58d3d41) plus Docs hub (b4b048d)."
+    ],
+    [
+      "R228",
+      "N70 optimizations in source for next release: smaller Windows login programs, unified release script, persistent native port, Android R8 and WebP site",
+      "Tested",
+      "Model",
+      "11 December 2026 on the test host. Windows login programs shrunk 62 to 75 percent (Wine log identical before and after; Windows Pro VM pending). The unified release build script rebuilt 0.9 and 0.10 byte for byte without signing. Persistent native messaging port cut median request latency from 4.0 to 0.1 ms in Chromium (Go 214 pass, 27 race tests, sign-in 73/73, add-chip 92/92, backward-compatible with one-shot helpers; Firefox and T17 pending). Android R8 cut release APK from 2.2 MB to 79 KB (19/19 Android 16 emulator checks). Site home page ready 1.8 s to 0.6 s with WebP screenshots, live as passkey-site 212a7ed. Opus review said ship with notes in the next release after bumping buildVersion and running Windows VM, Firefox and T17."
+    ],
+    [
+      "R229",
+      "Firmware simulator expanded property tests and 69.3M parser fuzz executions",
+      "Repeatable",
+      "Model",
+      "12 December 2026 on the test host (GCC 14.2.0, ASan and UBSan). Added pkb_sim_expanded_test (38 property and table checks passing plain and ASan/UBSan, wired into the fast test tier) and 6 coverage-guided parser fuzz targets (frame, FIDO/CBOR, update, backup, settings, store). 69,283,550 fuzz executions across 121 minutes found 0 crashes or sanitizer errors. Portable firmware line coverage rose from 94.76 percent (3,905 of 4,121) to 97.94 percent (4,036 of 4,121) and executed branches from 97.36 to 99.38 percent. Existing host C and simulator suites passed alongside. No real RP2350 hardware. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R230",
+      "Setup drive 2 KB FAT12 clusters and zopfli --i30 size cut (N43)",
+      "Repeatable",
+      "Model",
+      "12 December 2026 on the test host and main computer. Switched FAT12 setup drive to 2,048 B clusters (4 sectors per cluster) and zopfli --i30, saving 0 or 4,096 B depending on file sizes (516,096 B free on HEAD in 0.12 layout with Go 1.24.4). Verified with fsck.fat (0 errors), read-only Linux mounts and mtools SHA-256 readback, the setup drive test suite (18 of 18 drive, layout and MSC simulator checks; 55 of 56 in Sonnet review where 1 older assertion still expects firmware 0.11), and byte-identical dual full release build runs. Windows mount and real board MSC remain untested. Firmware stays at -O3 per the 12 December project decision. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R231",
+      "Key editor security and correctness audit (live parity, validators and extension bridge)",
+      "Tested",
+      "Model",
+      "12 December 2026 on the main computer (read-only audit). All 8 live editor static assets matched repo copies by SHA-256 and all 6 Node suites passed (232 checks). Audit reproduced 2 High findings (H1: silent 80-row confirmation diff truncation hiding wording fields and hidden array reordering; H2: closing confirmation window with X stalls extension queue 180 s), 3 Medium (M1: U+00AD soft hyphen bypasses address check across all three validators; M2: shared GitHub Pages origin; M3: tab URL check without frameId 0) and 5 Low (L1 to L5). Fixes for H1, H2, M1, M3, L1, L2, L4 and L5 shipped in release v0.11 (13 December 2026); M2 and L3 remain open and wait for the owner."
     ]
   ]
 }

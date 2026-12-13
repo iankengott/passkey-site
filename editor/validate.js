@@ -65,16 +65,21 @@
     return JSON.stringify(v);
   }
   const byteLength = s => new TextEncoder().encode(s).length;
+  // One row per leaf. Items of a list of parts or sites are keyed by id or siteKey, so a reorder alone changes no leaf: the "(order)" row shows it.
   function flatten(v, prefix, out) {
-    out = out || {};
+    out = out || Object.create(null);
     if (Array.isArray(v) && v.every(x => typeof x !== 'object' || x === null)) out[prefix] = JSON.stringify(v);
-    else if (Array.isArray(v)) v.forEach((x, i) => flatten(x, prefix + '[' + (x && x.id ? x.id : x && x.siteKey ? x.siteKey : i) + ']', out));
-    else if (v && typeof v === 'object') for (const k of Object.keys(v)) flatten(v[k], prefix ? prefix + '.' + k : k, out);
+    else if (Array.isArray(v)) {
+      const keys = v.map((x, i) => (x && (x.id || x.siteKey)) || i), seen = new Set();
+      v.forEach((x, i) => { const k = seen.has(keys[i]) ? keys[i] + '#' + i : keys[i]; seen.add(keys[i]); flatten(x, prefix + '[' + k + ']', out); });
+      out[prefix + ' (order)'] = keys.join(', ');
+    }
+    else if (v && typeof v === 'object' && (Object.keys(v).length || !prefix)) for (const k of Object.keys(v)) flatten(v[k], prefix ? prefix + '.' + k : k, out);
     else out[prefix] = JSON.stringify(v);
     return out;
   }
   function diff(a, b) {
-    const x = flatten(a, '', {}), y = flatten(b, '', {}), rows = [];
+    const x = flatten(a, ''), y = flatten(b, ''), rows = [];
     for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) if (x[k] !== y[k]) rows.push({ path: k, from: x[k], to: y[k] });
     return rows;
   }
@@ -112,7 +117,7 @@
     if (node.type === 'object' && v && typeof v === 'object') {
       for (const k of node.required || []) if (!(k in v)) errs.push({ rule: 'R-SCHEMA', path: path ? path + '.' + k : k, message: 'Missing: ' + k + '.' });
       for (const k of Object.keys(v)) {
-        const sub = node.properties && node.properties[k];
+        const sub = node.properties && Object.prototype.hasOwnProperty.call(node.properties, k) && node.properties[k];
         if (!sub) { if (node.additionalProperties === false) errs.push({ rule: 'R-SCHEMA', path: path ? path + '.' + k : k, message: 'Unknown setting: ' + k + '. Unknown settings are refused.' }); continue; }
         checkSchema(sub, v[k], path ? path + '.' + k : k, errs);
       }
@@ -121,7 +126,9 @@
 
   // ---------------------------------------------------------------- text rules
   const ADDRESS = /(https?:|ftp:|www\.|\/\/|@|\b[a-z0-9][a-z0-9-]*\.(?:[a-z]{2,})\b)/i;
-  const LATIN = /^[\x20-\x7E -ɏ’]*$/;
+  // Printable ASCII, Latin letters up to U+024F and the right single quote. U+00AD (soft hyphen) sits inside that range and draws nothing, so it is
+  // left out: every other format or zero width character is already outside the range.
+  const LATIN = /^[\x20-\x7E\u00A0-\u00AC\u00AE-\u024F\u2019]*$/;
   function textRules(label, path, value, errs) {
     if (typeof value !== 'string') return;
     if (!LATIN.test(value)) errs.push({ rule: 'R-TEXT-CHARS', path, message: label + ' uses letters from outside the Latin set, or hidden characters. They can pass for other letters, so they are not allowed.' });

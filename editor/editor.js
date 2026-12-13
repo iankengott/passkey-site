@@ -1,5 +1,5 @@
 /* N39 key editor. Two modes. Demo mode (the public page with no Passkey software): fake sites and accounts, Update only exports a file, nothing is sent anywhere.
-   Key mode: the Passkey browser extension is present (or a test bridge is given with ?bridge=), the editor reads the key's settings through the helper, and Update
+   Key mode: the Passkey browser extension is present, the editor reads the key's settings through the helper, and Update
    asks the extension to write them. The extension confirms in its own window and the key asks for its own press. The page never talks to the key itself.
    The settings object follows settings-schema.json (as schema-data.js). validate.js decides what is allowed.
    Everything the owner writes is data: numbers, short words, short plain text. Text reaches the page only through textContent. */
@@ -61,13 +61,11 @@
   // ---------------------------------------------------------------- the link to the key (key mode)
   const keyInfo = { mode: 'demo', supported: false, state: null, generation: 0, safe: false, corrupt: false, summary: '' };
   const Bridge = (() => {
-    const bridgeUrl = new URLSearchParams(location.search).get('bridge'); // a test server stands in for the extension
-    if (bridgeUrl) return { available: () => true, call: (op, doc) => fetch(bridgeUrl.replace(/\/$/, '') + '/' + op, { method: 'POST', body: JSON.stringify({ document: doc }) }).then(r => r.json()).catch(() => ({ error: 'NoAnswer' })) };
-    let n = 0; const pend = {};
-    window.addEventListener('message', e => { if (e.source !== window || !e.data || e.data.channel !== 'pk-editor-reply') return; const f = pend[e.data.id]; if (f) { delete pend[e.data.id]; f(e.data.result); } });
+    let n = 0; const pend = new Map();
+    window.addEventListener('message', e => { if (e.source !== window || e.origin !== window.location.origin || !e.data || e.data.channel !== 'pk-editor-reply') return; const f = pend.get(e.data.id); if (f) { pend.delete(e.data.id); f(e.data.result); } });
     return {
       available: () => document.documentElement.getAttribute('data-passkey-editor-bridge') === '1',
-      call: (op, doc) => new Promise(res => { const id = 'r' + (++n); pend[id] = res; window.postMessage({ channel: 'pk-editor', id, op, document: doc }, window.location.origin); setTimeout(() => { if (pend[id]) { delete pend[id]; res({ error: 'NoAnswer' }); } }, 200000); }),
+      call: (op, doc) => new Promise(res => { const id = 'r' + (++n); pend.set(id, res); window.postMessage({ channel: 'pk-editor', id, op, document: doc }, window.location.origin); setTimeout(() => { if (pend.delete(id)) res({ error: 'NoAnswer' }); }, 200000); }),
     };
   })();
   const FACTORY = () => clone(THEMES['classic-blue']);
@@ -653,7 +651,7 @@
         el('dt', { text: 'SHA-256' }), el('dd', { text: hash || 'not available in this browser context' }), el('dt', { text: 'Key' }), el('dd', { text: keyInfo.mode === 'key' ? keyInfo.summary : 'Demo key 0000-DEMO (made up)' }), el('dt', { text: 'Changes' }), el('dd', { text: String(rows.length) })),
       el('p', { text: 'What the real Update would do next:' }),
       el('ol', {}, ['Check the settings again in the helper, with the same rules.', 'Show this change list on a screen the web page cannot draw on.', 'The key blinks its own pattern and waits up to 7 seconds for a press.', 'Write to the spare slot, read it back, check the hash.', 'Commit last, then confirm after the PC has drawn a test card from it.', 'If anything fails, the key keeps the last good settings.'].map(x => el('li', { text: x }))),
-      rows.length ? el('details', { open: rows.length < 12 }, el('summary', { text: 'Changed settings (' + rows.length + ')' }), el('table', {}, rows.slice(0, 60).map(r => el('tr', {}, el('td', { text: r.path }), el('td', { text: (r.from === undefined ? '(none)' : r.from) + '  ->  ' + (r.to === undefined ? '(none)' : r.to) }))))) : el('p', { text: 'No changes from the settings you loaded.' }),
+      rows.length ? el('details', { open: rows.length < 12 }, el('summary', { text: 'Changed settings (' + rows.length + ')' }), el('table', {}, rows.map(r => el('tr', {}, el('td', { text: r.path }), el('td', { text: (r.from === undefined ? '(none)' : r.from) + '  ->  ' + (r.to === undefined ? '(none)' : r.to) }))))) : el('p', { text: 'No changes from the settings you loaded.' }),
       el('div', { class: 'btnrow' },
         keyInfo.mode === 'key' ? el('button', { type: 'button', class: 'primary', text: 'Write to the key', onclick: async () => { d.close(); toast('Go to the Passkey window, then press the key.'); await afterWrite(await Bridge.call('apply', S)); } }) : null,
         el('button', { type: 'button', class: keyInfo.mode === 'key' ? '' : 'primary', text: 'Download settings file', onclick: () => { const url = URL.createObjectURL(new Blob([text], { type: 'application/json' })); const a = el('a', { href: url, download: 'passkey-settings-' + S.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.json' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); } }),
@@ -715,20 +713,35 @@
     result = V.validate(S, SCHEMA); lastGood = clone(S);
     buildTabs(); buildToolbar(); buildPanel(); changed();
   }
-  function routeScene() { const m = /scene=([a-z]+)/.exec(location.hash); if (m && SCENES.some(s => s[0] === m[1])) { applyScene(m[1]); return true; } return false; }
+  function routeScene() {
+    const m = /scene=([a-z]+)/.exec(location.hash);
+    if (!m || !SCENES.some(s => s[0] === m[1])) return false;
+    // A scene replaces every setting with demo values, so it never runs over what was read from a key.
+    if (keyInfo.mode === 'key') { toast('Quick scenes are for demo mode only. Your key settings were left as they are.'); return false; }
+    applyScene(m[1]); return true;
+  }
 
   // ---------------------------------------------------------------- start
   function describeKey(r) {
+    $('#scenes').replaceChildren(); // demo only
     keyInfo.mode = 'key'; keyInfo.supported = true; keyInfo.state = r.state; keyInfo.generation = r.generation; keyInfo.safe = r.safeMode === true; keyInfo.corrupt = r.corrupt === true;
     keyInfo.summary = r.state + ', generation ' + r.generation + (keyInfo.safe ? ', SAFE MODE' : '') + (keyInfo.corrupt ? ', a damaged copy was ignored' : '');
     $('#chip-key').textContent = 'Key: ' + keyInfo.summary;
     $('.chip.warn').textContent = keyInfo.safe ? 'Key is in safe mode' : 'Connected to your key';
     $('#btn-rollback').hidden = r.state !== 'candidate';
   }
+  // The answer comes from outside the page: its shape is checked before anything is indexed into it.
+  function stateReadable(r) {
+    const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v), str = v => typeof v === 'string';
+    if (r.document != null && (!obj(r.document) || V.validate(r.document, SCHEMA).errors.some(e => e.rule === 'R-SCHEMA'))) return false;
+    return r.sites == null || Array.isArray(r.sites) && r.sites.every(x => obj(x) && str(x.origin) && str(x.siteKey) && /^[0-9a-f]{16}$/.test(x.siteKey)
+      && (x.accounts == null || Array.isArray(x.accounts) && x.accounts.every(str)));
+  }
   // Read the key's settings and sites through the bridge. Anything but a clear answer leaves demo mode on.
   async function connect() {
     const r = await Bridge.call('state');
     if (!r || r.error || r.errorCode || r.supported !== true) { toast(r && r.supported === false ? 'This key has no settings area (firmware 0.10 or later needed). Demo mode.' : 'The key did not answer. Demo mode.'); return false; }
+    if (!stateReadable(r)) { toast('The key gave an answer this page cannot read. Demo mode.'); return false; }
     if (Array.isArray(r.sites)) { CATALOGUE.length = 0; for (const x of r.sites) CATALOGUE.push({ origin: x.origin, key: x.siteKey, accounts: x.accounts && x.accounts.length ? x.accounts : ['(account)'], used: '', date: '', nick: '' }); }
     S = withSites(r.document ? clone(r.document) : FACTORY(), false); BASE = clone(S); ui.shade = null; ui.site = 0;
     describeKey(r); clearDraft(); $('#chip-state').textContent = 'Checks: starting';
@@ -737,7 +750,7 @@
   async function afterWrite(res) {
     if (res && res.ok) { toast('Written. The key holds the new settings (generation ' + res.generation + ').'); const ok = await connect(); buildTabs(); buildPanel(); changed(); return ok; }
     const word = res && (res.errorCode || res.error) || 'no answer';
-    toast({ REFUSED: 'The key refused: the button was held. Nothing was written.', TIMEOUT: 'No press in time. Nothing was written.', CANCELLED: 'Cancelled in the Passkey window. Nothing was written.', INVALID_SETTINGS: 'The software refused the settings: they break a rule.' }[word] || 'Not written: ' + word + '.');
+    toast({ REFUSED: 'The key refused: the button was held. Nothing was written.', TIMEOUT: 'No press in time. Nothing was written.', CANCELLED: 'Cancelled in the Passkey window. Nothing was written.', BUSY: 'A Passkey window is already asking about a change. Answer or close it first.', INVALID_SETTINGS: 'The software refused the settings: they break a rule.' }[word] || 'Not written: ' + word + '.');
     return false;
   }
 

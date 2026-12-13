@@ -2,7 +2,7 @@
   {
     "path": "analysis/test-register/register.json",
     "role": "Current result counts and verbatim register rows",
-    "sha256": "08e96eb725ca7a5bba5b6e717687af90275aaa0c7ddd82f5d60bc3f03a791a54"
+    "sha256": "755d3328341466e9262b689eb0cf337e50883cef0db980b65c9e23dcc899503b"
   },
   {
     "path": "research_notes/Passkey project feasibility/n13-result.md",
@@ -357,7 +357,7 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "3147d504b4a99e6feda241f32c6853d5750ac2f2903417a37beb0125184bd926"
+    "sha256": "e83fc8fe51dbca8d6094443a24fc61ac476e03d7cf4e266b4ed3450bf2cf479c"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/schema-data.js",
@@ -367,7 +367,7 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/validate.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "b16621ce46e6d77393852746d5cfe8bc624a83d3bd057197ff9755e340c58c06"
+    "sha256": "2821a323f1527c634e7492b86798b1b7b3924294145376740c8dcd4f7929feb1"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/backup-status.js",
@@ -400,24 +400,24 @@
     "sha256": "32d48448b9ae65fa2b0cb7834412909d11a138bda5339f00a76ee6adb1898d2f"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/SHA256SUMS",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.11/SHA256SUMS",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "08bb7350429ce727720e66cde975329942fce6741186624652c7a59a0dbd4f65"
+    "sha256": "188cf383f534703281278c71a4060befa0a6f9939a60a34ac92341ba6a9887a8"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/index.json",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.11/index.json",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "338de342e1e6942f15801713535e5864e100e377262a37b8c4a3ed8aa9fcd025"
+    "sha256": "033625fefe0675a6f21b5ccfacecc6bc4b18011d6f8d6e4f83a0624fc3da0895"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/passkey-linux-amd64",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.11/passkey-linux-amd64",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "2dd952c95404291b1fded710f59f92d46e21fe9d55f51c88f0c4117361561fa8"
+    "sha256": "277f26f8f15b02aa51ce741a72a429d909971e2129820499dfc84d529b6c97b0"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/passkey-windows-amd64.exe",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.11/passkey-windows-amd64.exe",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "fae5fbc02319d4da5e5b006d1679f37a131871bb9d59c8bdc9d52f9713517144"
+    "sha256": "d701450b5ed1a8180f553469c2e5052ee64d112fdadcbe86ba334b98c72afb3d"
   },
   {
     "path": "analysis/demo-site/media/guides/images.json",
@@ -732,17 +732,17 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "35ee4dcd1ef30408928e1152242773bcc46c1307789c24df3f69ecd571338952"
+    "sha256": "ae31801018137fdfd9c4b91d3d20e19c47b7c21df86f85a7f76b2cf29a7386d0"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "0afa40580c4548e915f28c05c15a37d6a9276ee0c91d3d24f32ea04bec1fdfb4"
+    "sha256": "128b49ee23e212bb012a3ea113387185cbeb8857257ed3237e1af2e13faef5dc"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "cb559638cdf59bf527e1d045a996a8d3e1f269f1a1d71835ff66330b639f39eb"
+    "sha256": "dc109bc6d48d9664599359be9a64d799cec68711da12186056c700325d5bb7d4"
   },
   {
     "path": "analysis/demo-site/media/docs/docs.css",
@@ -750,9 +750,14 @@
     "sha256": "9953df5273988b0bf1116ff5068cfffadbf2f3613bd241fc7ba6a0df8f171878"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.10/RELEASE-PUBLIC-KEY.hex",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.11/RELEASE-PUBLIC-KEY.hex",
     "role": "Release public key, printed on the release check page",
     "sha256": "9d70215b725b5e3e04064987fda17394702966b6bc1414356455c9f1d8795b78"
+  },
+  {
+    "path": "analysis/demo-site/docs-src/ARCHITECTURE.md",
+    "role": "Docs page docs/architecture.html, its single source",
+    "sha256": "c2e78056474a3558c5451113a807d6eba035a814d4deb4775b554294d8b4bafb"
   },
   {
     "path": "reports/Passkey feasibility paper - Revision 8.md",
@@ -775,6 +780,11 @@
     "sha256": "d67f90759163394762b36110c737bcae1a6a862d15624004d3dcffa5ba35e0d7"
   },
   {
+    "path": "analysis/demo-site/docs-src/PROTOCOL.md",
+    "role": "Docs page docs/protocol.html, its single source",
+    "sha256": "402e5972bc5f6982b99f0b3396b33907b822cee20541f24a8c7b85b6958df2bc"
+  },
+  {
     "path": "analysis/n37-signed-updates/DESIGN.md",
     "role": "Docs page docs/signed-updates.html, its single source",
     "sha256": "59823e18ece5c54ae7ab78004c0fd011d7673381a68c5cbe3008e1f5849cb2ad"
@@ -782,12 +792,17 @@
   {
     "path": "analysis/n37-signed-updates/GEOMETRY.md",
     "role": "Docs page docs/flash-layout.html, its single source",
-    "sha256": "8690b2260b5c14c4d5e594beae715465812389bc646ddac987571cde87d9b59a"
+    "sha256": "8e2f5018ce58cd76f22dd0a8410412f12573db8f7e62e26f9efcf44248c87792"
   },
   {
     "path": "analysis/backup-design/FORMAT.md",
     "role": "Docs page docs/backup-format.html, its single source",
     "sha256": "5e6913a0e61a156e3fd8b4163c6a4f57da3e018e9a5dd5ff1e8abc181693e4e5"
+  },
+  {
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.11-notes/RELEASE-NOTES-v0.11.md",
+    "role": "Docs page docs/release-notes-v0-11.html, its single source",
+    "sha256": "ec1483c61eeb9c6a91e301a4b1aabf9b296bf2ce67c77febbe2983d97da0b383"
   },
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.10-notes/RELEASE-NOTES-v0.10.md",
@@ -802,6 +817,11 @@
   {
     "path": "analysis/demo-site/docs-src/VERIFY-RELEASE.md",
     "role": "Docs page docs/verify-release.html, its single source",
-    "sha256": "e274a8ffdb5a63e92ab0d9298140c9d7bdc6587a56677c7638604535958570c2"
+    "sha256": "05e4a1d811e362ff5b042c68c20da08219e33567b862f37545d6400390f1ba67"
+  },
+  {
+    "path": "analysis/demo-site/docs-src/BUILD-AND-TEST.md",
+    "role": "Docs page docs/build-and-test.html, its single source",
+    "sha256": "471268c17ebf2464b2a83572013451dafa7a18d8bf5742361507e027215b3062"
   }
 ]
