@@ -1,5 +1,5 @@
 {
-  "date": "13 December 2026",
+  "date": "16 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1623,7 +1623,7 @@
       "Approval prompt at browser zoom below 100 percent and under page CSS zoom",
       "Repeatable",
       "Synthetic page",
-      "13 December 2026 on the main computer, private Xvfb. The prompt renders 1:1 below 100 percent zoom; the screenshot pixel audit is unchanged. All 7 zoom matrix points passed 30 of 30 design and 21 of 21 flow cases on Chrome 159 and Chromium 143. Page CSS zoom or ancestor scaling is refused on both. Fixed in source, ships in the next release; not in v0.11."
+      "13 December 2026 on the main computer, private Xvfb. The prompt renders 1:1 below 100 percent zoom; the screenshot pixel audit is unchanged. All 7 zoom matrix points passed 30 of 30 design and 21 of 21 flow cases on Chrome 159 and Chromium 143. Page CSS zoom or ancestor scaling is refused on both. Shipped in release v0.12 (16 December 2026); not in v0.11."
     ],
     [
       "R235",
@@ -1651,14 +1651,14 @@
       "Frame rule Policy C+: https frames and ancestors, one Allow click for each new cross origin parent (G6)",
       "Repeatable",
       "Synthetic page",
-      "13 December 2026. Shipped in the extension source and checked again by the helper, which refuses http parents and saves a new parent only after the key press succeeds. Node policy tests 9 of 9, T17 cross origin frame cases 10 of 10 on Chromium 143, Chrome 159 and Firefox 158, T15 with the Policy C+ changes applied to scratch copies 227 of 227 Chromium and 188 of 188 Firefox functional checks. Not in v0.11; ships in the next release. The test host qualification applies: an unresolved memory error."
+      "13 December 2026. Shipped in release v0.12 (16 December 2026); not in v0.11. Checked again by the helper, which refuses http parents and saves a new parent only after the key press succeeds. Node policy tests 9 of 9, T17 cross origin frame cases 10 of 10 on Chromium 143, Chrome 159 and Firefox 158, T15 with the Policy C+ changes applied to scratch copies 227 of 227 Chromium and 188 of 188 Firefox functional checks. The test host qualification applies: an unresolved memory error."
     ],
     [
       "R239",
       "Owner set default account for each site (G4)",
       "Repeatable",
       "Synthetic page",
-      "13 December 2026. Defaults live in the encrypted PC catalogue, set and cleared from the command line; the prompt preselects and still needs Approve. Node tests 8 of 8, Go helper suite with race checks 210 passed and 2 skipped, T17 30 of 30 design and 21 of 21 flow cases on Chromium 143 and Firefox 158, Firefox browser check 3 of 3. Defaults are not in key backups. Windows not tested. Not in v0.11; ships in the next release. The test host qualification applies: an unresolved memory error."
+      "13 December 2026. Defaults live in the encrypted PC catalogue, set and cleared from the command line; the prompt preselects and still needs Approve. Node tests 8 of 8, Go helper suite with race checks 210 passed and 2 skipped, T17 30 of 30 design and 21 of 21 flow cases on Chromium 143 and Firefox 158, Firefox browser check 3 of 3. Defaults are not in key backups. Windows CLI passed in the v0.12 Windows 11 VM run (R242); Windows browser preselection not tested. Shipped in release v0.12 (16 December 2026); not in v0.11. The test host qualification applies: an unresolved memory error."
     ],
     [
       "R240",
@@ -1673,6 +1673,20 @@
       "Tested",
       "Model",
       "12 December 2026 on the test host. Saves 5,560 bytes on each board build. Two builds were byte identical and all 15 host C test binaries passed plain and ASan. Built with Arm GCC 15.3.1, not the release pin. -Os stays out. Real board behaviour is not tested. The test host qualification applies: an unresolved memory error."
+    ],
+    [
+      "R242",
+      "Signed release v0.12 (companion 0.12, firmware 0.11, index seq 10), Windows 11 VM 57/57 and live self-update",
+      "Tested",
+      "Model",
+      "16 December 2026. Companion 0.12 ships the zoom below 100 percent fix, G6 frame rule Policy C+ and G4 owner set default account. Built reproducibly from 29bc870cb with pinned Go 1.24.4; An independent check rebuilt every hash with PATH and --nix toolchains and said sign with notes (SDDM and KDE lines removed from release notes before publishing because neither ships in v0.12). Fast tier 38 of 38, Go tests 229 passed and 2 skipped (no race), Chromium 143 and Firefox 162 T17 132 of 132 each, zoom matrix 7 of 7 on Chromium 143 and Chromium 159, Windows 11 Home VM 57 of 57 (upgrades from 0.7 to 0.11, DPAPI, Edge persistent port and timeout, G4 CLI, clean uninstall). Signed index sequence 10 (expires 16 December 2027) keeps firmware 0.11. Published v0.12 (12 assets): 11 of 11 downloaded hashes matched and the signature verified. Published 0.11 self-updated to 0.12 from GitHub on Linux with a simulated key. Not covered: real board, Windows self-update, G4/G6/zoom in a Windows browser, and 3 Wine save_failure_test.go chmod limits. The test host qualification applies: an unresolved memory error (the test host also reported 23 GiB total RAM)."
+    ],
+    [
+      "R243",
+      "Firmware PC protocol dispatcher fuzzing with libFuzzer (FUZZ4, pkb_request harness)",
+      "Repeatable",
+      "Model",
+      "15 to 16 December 2026 on the main computer (clang 21.1.8 libFuzzer, ASan and UBSan, firmware tree b61a06c62). Added fuzz_request.c (7th target) covering multi-step INFO, SIGN_IDENTITY, SECRET_*, KEY_*, WIPE, PRESS_TEST, BUSY, flash and RNG faults, and mid-sequence pkb_init reloads. 5,093,358 executions over 45 minutes (2 workers) found 0 crashes, 0 sanitizer reports and 0 timeouts. Minimised corpus has 401 inputs; all 7 harnesses replayed cleanly. llvm-cov coverage of pkb_core.c rose from 72.00 percent (342 of 475 lines, seeds only) to 90.95 percent (432 of 475 lines, 89.55 percent branches, 93.83 percent regions). No real RP2350 hardware."
     ]
   ]
 }
