@@ -1,5 +1,5 @@
 {
-  "date": "16 December 2026",
+  "date": "20 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1687,6 +1687,20 @@
       "Repeatable",
       "Model",
       "15 to 16 December 2026 on the main computer (clang 21.1.8 libFuzzer, ASan and UBSan, firmware tree b61a06c62). Added fuzz_request.c (7th target) covering multi-step INFO, SIGN_IDENTITY, SECRET_*, KEY_*, WIPE, PRESS_TEST, BUSY, flash and RNG faults, and mid-sequence pkb_init reloads. 5,093,358 executions over 45 minutes (2 workers) found 0 crashes, 0 sanitizer reports and 0 timeouts. Minimised corpus has 401 inputs; all 7 harnesses replayed cleanly. llvm-cov coverage of pkb_core.c rose from 72.00 percent (342 of 475 lines, seeds only) to 90.95 percent (432 of 475 lines, 89.55 percent branches, 93.83 percent regions). No real RP2350 hardware."
+    ],
+    [
+      "R244",
+      "High display scaling pixel-ratio prompt check (up to ratio 4) and per-browser extensions page messages",
+      "Repeatable",
+      "Synthetic page",
+      "17 to 20 December 2026. The approval prompt pixel check scales its white-block window and box tolerance with devicePixelRatio up to ratio 4 (ratios above 4 still refuse, and a white or solid patch of about 2 CSS pixels or more over the prompt is still refused). Pixel-ratio unit checks 128 of 128, real-screenshot replay 132 of 132, 9-pair zoom matrix (including pixel ratios 2.5 and 3) 9 of 9 on Chrome 159 and 8 of 9 on the first run on Chromium 143 with the remaining 2:1.25 cases passing across a rerun. Helper install, uninstall and reload messages now name each registered browser's extensions page (edge://extensions, brave://extensions, chrome://extensions; 3 of 3 Go tests). Shipped in release v0.13 (20 December 2026)."
+    ],
+    [
+      "R245",
+      "Signed release v0.13 (companion 0.13, firmware 0.11, index seq 11), Windows 11 VM 67/67 + Edge 250 percent 10/10 and live self-update",
+      "Tested",
+      "Model",
+      "20 December 2026. Companion 0.13 ships the high display scaling pixel-ratio prompt check fix and per-browser extensions page messages (SDDM and KDE lock screen stay out). Built reproducibly from de890540a plus the 0.13 source bump (committed 1bb55201f) with pinned Go 1.24.4; An independent check rebuilt every hash with PATH and --nix toolchains and said sign with notes (release notes wording tightened before publishing). Fast tier 38 of 38, Go tests 232 passed and 2 skipped (no race), Wine Go tests 191 passed, 2 known failures and 13 skipped (all 3 save-failure tests now skip cleanly), Chromium 143 and Firefox 162 T17 132 of 132 each, 9-pair zoom matrix 9 of 9 on Chrome 159. Windows 11 Home VM: 67 of 67 (upgrades from 0.7 to 0.12, DPAPI, Edge persistent port and timeout, G4 CLI, edge://extensions install and uninstall messages, clean uninstall) and a second Edge 250 percent display scaling run 10 of 10 (maximized 100 percent zoom ratio 2.5 and fullscreen 67 to 150 percent zooms, ratios 1.675 to 3.75). Signed index sequence 11 (expires 20 December 2027) keeps firmware 0.11. Published v0.13 (12 assets): 11 of 11 downloaded hashes matched and the signature verified. Published 0.12 self-updated to 0.13 from GitHub on Linux with a simulated key. Not covered: real board, real Windows PC, Windows self-update from live GitHub, KWallet, Linux desktop VM walkthrough and firmware 0.12."
     ]
   ]
 }
