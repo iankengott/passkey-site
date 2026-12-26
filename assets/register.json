@@ -1,5 +1,5 @@
 {
-  "date": "20 December 2026",
+  "date": "25 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1701,6 +1701,20 @@
       "Tested",
       "Model",
       "20 December 2026. Companion 0.13 ships the high display scaling pixel-ratio prompt check fix and per-browser extensions page messages (SDDM and KDE lock screen stay out). Built reproducibly from de890540a plus the 0.13 source bump (committed 1bb55201f) with pinned Go 1.24.4; An independent check rebuilt every hash with PATH and --nix toolchains and said sign with notes (release notes wording tightened before publishing). Fast tier 38 of 38, Go tests 232 passed and 2 skipped (no race), Wine Go tests 191 passed, 2 known failures and 13 skipped (all 3 save-failure tests now skip cleanly), Chromium 143 and Firefox 162 T17 132 of 132 each, 9-pair zoom matrix 9 of 9 on Chrome 159. Windows 11 Home VM: 67 of 67 (upgrades from 0.7 to 0.12, DPAPI, Edge persistent port and timeout, G4 CLI, edge://extensions install and uninstall messages, clean uninstall) and a second Edge 250 percent display scaling run 10 of 10 (maximized 100 percent zoom ratio 2.5 and fullscreen 67 to 150 percent zooms, ratios 1.675 to 3.75). Signed index sequence 11 (expires 20 December 2027) keeps firmware 0.11. Published v0.13 (12 assets): 11 of 11 downloaded hashes matched and the signature verified. Published 0.12 self-updated to 0.13 from GitHub on Linux with a simulated key. Not covered: real board, real Windows PC, Windows self-update from live GitHub, KWallet, Linux desktop VM walkthrough and firmware 0.12."
+    ],
+    [
+      "R246",
+      "First login pages with several forms, and login forms that send to the same site over https",
+      "Repeatable",
+      "Synthetic page",
+      "25 December 2026. The field finder gave no answer on a page with more than one matching form, or when the form sends to another host of the same site, so the helper appeared only after a failed login. Of 18 local pages, 4 went from no helper to helper (sign up form without hints, two logins, newsletter, same-site address) and the right form was filled each time. Of several logins the one clicked into is used. Allowed targets are the page's own origin or, over https on the same port, the same host with or without www, a host below it or its parent; siblings, other sites, http and IP addresses are refused. Still no helper: boxes with no form element, new-password login forms, and a password page of an unsaved site with no username step. T17 132 of 132 and T15 103 cases with no error in Chromium and Firefox, Add test 92 of 92, reload test 12 of 12. Not tested on real sites. Shipped in release v0.14 (25 December 2026)."
+    ],
+    [
+      "R247",
+      "Signed release v0.14 (companion 0.14, firmware 0.11, index seq 12), Windows 11 VM 72/72 and live self-update",
+      "Tested",
+      "Model",
+      "25 December 2026. Companion 0.14 ships the first login page fix, a 10 second press window after Approve, and prompt fixes for Dark Reader, selected text and one frozen tab. Built twice byte identical from 111c6bc37 with pinned Go 1.24.4. Fast tier 38 of 38, all Go tests pass with no race, Wine has only the 2 known failures, Chromium 143 and Firefox 162 T17 132 of 132 each, 9-pair zoom matrix 9 of 9 on Chrome 159, Windows 11 Home VM 72 of 72 (upgrades from 0.7 to 0.13). Published v0.14: 11 of 11 downloaded hashes matched, the signature verified and published 0.13 self-updated to 0.14 from GitHub on Linux with a simulated key. The four earlier fixes were also used in Chrome on a real PC with an RP2040-Zero practice board. Not run: RP2350 board, real Windows PC, KWallet, Windows self-update from live GitHub."
     ]
   ]
 }
