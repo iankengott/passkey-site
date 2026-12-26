@@ -2,7 +2,7 @@
   {
     "path": "analysis/test-register/register.json",
     "role": "Current result counts and verbatim register rows",
-    "sha256": "979f06763558cff08c90c1af57056b85625c818664c7e18130267c12622791be"
+    "sha256": "5daefb89efbab5f1b2e299938b053572f49e446cb9d645c40e28d925437d0422"
   },
   {
     "path": "research_notes/Passkey project feasibility/n13-result.md",
@@ -362,7 +362,7 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/schema-data.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "b57ecca1fa8d68d13dd1e0b9b4ed2c28331b38242c9bb0e662d0ab1424594404"
+    "sha256": "13ccfb608cbf7e4d3deeedd6b8e8e1600a03dbd3e8f83c282ab34edf635af0fa"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/validate.js",
@@ -400,24 +400,24 @@
     "sha256": "32d48448b9ae65fa2b0cb7834412909d11a138bda5339f00a76ee6adb1898d2f"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.14/SHA256SUMS",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.15/SHA256SUMS",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "741da4dfb3599b054acc9f56146c6311b755b40f33f0142ffdaa0cbb5428a579"
+    "sha256": "e5b6774114930f66d1100fb0459f44899bf638e9ba157dc2b3e385c2f68b6118"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.14/index.json",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.15/index.json",
     "role": "Signed release data: the guides take their release version, file names and hashes from here",
-    "sha256": "a52199ab606022ff04527968d5e51b02d44eb8ac4325414e5bef1907e1d86d34"
+    "sha256": "1f7e2f5f0995a7a53a981f7826337f417104faff8a020ec5c7035ce416542f3f"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.14/passkey-linux-amd64",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.15/passkey-linux-amd64",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "f4f2c409ae747b5b564099adf819233f09af634192fc9cc41b01d14a9f33ff8a"
+    "sha256": "be825515eada54cb9077f00b93053b0c155ce90006a53ff8af266fef752f8468"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.14/passkey-windows-amd64.exe",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.15/passkey-windows-amd64.exe",
     "role": "Release installer: hashed by the build to check the signed index",
-    "sha256": "90836cd71e4080c2762488fef5128f3468be20bd840de5485f33743adb2ed0a1"
+    "sha256": "011ce9c76529b5a482b563fa5ebc05e590bc5093d6743424f2b5a1298dd25385"
   },
   {
     "path": "analysis/demo-site/media/guides/images.json",
@@ -732,17 +732,17 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "63f39a0a5d3091b229f361aaee9e67eedeb73ceb730c4ed6bf0098e731ee47aa"
+    "sha256": "1ccd3d41204ea6a823c01214b5b4ebb7b0a1baf2071e5a1cdc66836af5f5cc34"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "15c1d28ca29c54d6421bb878a7b6ed04e150fb3230e6bb631aad2085636fcc5d"
+    "sha256": "90afec11352ecc503b559cc3ee05cde37de4b08ae50e7367d5663de7cc14d8d0"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "c8c548baf10468718fdb6c987b9302aa9228527f3771e987af783f33e5a826c2"
+    "sha256": "68ebf3c6330e7d828a4bcb1788616864ac5c531077a9a88e7039b14d834f0b15"
   },
   {
     "path": "analysis/demo-site/media/docs/docs.css",
@@ -750,14 +750,14 @@
     "sha256": "9953df5273988b0bf1116ff5068cfffadbf2f3613bd241fc7ba6a0df8f171878"
   },
   {
-    "path": "analysis/n32-first-use-onboarding/build/publish-v0.14/RELEASE-PUBLIC-KEY.hex",
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.15/RELEASE-PUBLIC-KEY.hex",
     "role": "Release public key, printed on the release check page",
     "sha256": "9d70215b725b5e3e04064987fda17394702966b6bc1414356455c9f1d8795b78"
   },
   {
     "path": "analysis/demo-site/docs-src/ARCHITECTURE.md",
     "role": "Docs page docs/architecture.html, its single source",
-    "sha256": "5cb20f4c315c47a3c66945ca080e0a85bcb20c73a0da2253573f79bc3ef1267a"
+    "sha256": "d3fe8be12c074afbd0be9d3be98d3ea1021ffbe03b24d587871421d6e895c45c"
   },
   {
     "path": "reports/Passkey feasibility paper - Revision 8.md",
@@ -782,7 +782,7 @@
   {
     "path": "analysis/demo-site/docs-src/PROTOCOL.md",
     "role": "Docs page docs/protocol.html, its single source",
-    "sha256": "45fcf3b37e8249d2ffe7acb5ee4121afdbf5f52521a2ce5fdf32b2d56d20b2cf"
+    "sha256": "252050492b432c0662a174f21174b4e22a9ba96e13e59eb694e67c4a9050d19f"
   },
   {
     "path": "analysis/n37-signed-updates/DESIGN.md",
@@ -798,6 +798,11 @@
     "path": "analysis/backup-design/FORMAT.md",
     "role": "Docs page docs/backup-format.html, its single source",
     "sha256": "5e6913a0e61a156e3fd8b4163c6a4f57da3e018e9a5dd5ff1e8abc181693e4e5"
+  },
+  {
+    "path": "analysis/n32-first-use-onboarding/build/publish-v0.15-notes/RELEASE-NOTES-v0.15.md",
+    "role": "Docs page docs/release-notes-v0-15.html, its single source",
+    "sha256": "e04727ef7bceab497b8563405ae58a1ed01836e29ff972e05366108013aab7ed"
   },
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.14-notes/RELEASE-NOTES-v0.14.md",
@@ -832,11 +837,11 @@
   {
     "path": "analysis/demo-site/docs-src/VERIFY-RELEASE.md",
     "role": "Docs page docs/verify-release.html, its single source",
-    "sha256": "4647fd165ac787f7d51af9515290d01c70c62cfde4e91458597c842fd917deb7"
+    "sha256": "dbc6bace6110ab89dcc76f1b0df04a025ac43aa6b2ae232dbb82620f182729c6"
   },
   {
     "path": "analysis/demo-site/docs-src/BUILD-AND-TEST.md",
     "role": "Docs page docs/build-and-test.html, its single source",
-    "sha256": "1cf74c96d87f87d9770d97a108afb7de8dd3c9fbf1801b4bad5c73bb1b26bc67"
+    "sha256": "d179fde87d02e8ec86378267a32c5d8d9fd2699895a07ec192ef9f985e375492"
   }
 ]

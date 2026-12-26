@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'sha256-EB3S9msfsf47r36J4VIFHsYyNQLQKQGvQQaKVdhRzAU='; script-src 'sha256-txBU/M6rn0PX6CrAYY2FOb5+9oOij43Tj5V0Cq/zmJQ='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Passkey test passkey</title>
+<style>
+@font-face{font-family:"Departure Mono";src:url(assets/fonts/departure-mono.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#0d0a05;--sheet:#140f07;--s2:#17110a;--s3:#1c1509;--s4:#2a1f0b;
+  --ink:#ffb21e;--ink2:#e09c1c;--ink3:#c98d1a;--pen:#ffd27a;
+  --line:#4a3409;--line2:#7d5103;--ctl:#8a5f12;--on-fill:#0d0a05;
+  --mono:"Departure Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+  font-family:var(--mono);font-size:16px;line-height:1.55;
+  background:var(--paper);color:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);min-height:100vh}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.top{max-width:760px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.badge{font-size:13px;padding:3px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--pen);text-transform:uppercase;letter-spacing:.06em}
+main{max-width:760px;margin:auto;padding:36px 20px 48px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 12px}
+.lead{color:var(--ink2);margin:0 0 24px;max-width:60ch}
+.card{background:linear-gradient(180deg,var(--s2),var(--sheet));border:1px solid var(--line);border-radius:14px;padding:24px}
+.notice{border-left:2px solid var(--ink);padding:8px 14px;margin:0 0 20px;background:var(--s3);color:var(--pen);font-size:14px}
+label{display:block;font-size:14px;color:var(--ink2);margin:0 0 6px}
+input[type="text"]{
+  width:100%;min-height:44px;padding:10px 12px;margin:0 0 16px;
+  border:1px solid var(--ctl);border-radius:10px;background:var(--paper);
+  color:var(--ink);font:inherit;
+}
+input:focus{outline:2px solid var(--pen);outline-offset:2px;border-color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+button{
+  font:inherit;cursor:pointer;min-height:44px;padding:9px 18px;
+  border-radius:10px;border:1px solid var(--ink);background:var(--ink);
+  color:var(--on-fill);font-weight:700;
+}
+button:hover{background:var(--pen)}
+button.secondary{background:var(--s3);color:var(--ink);border-color:var(--ctl);font-weight:500}
+button.secondary:hover{background:var(--s4);border-color:var(--ink)}
+.status{margin-top:18px;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--pen);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:56px}
+.links{margin-top:20px;font-size:14px;color:var(--ink3)}
+.links a{color:var(--pen)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html">Passkey</a>
+    <span class="badge">Demo only, not secure</span>
+  </div>
+</header>
+<main>
+  <p class="eyebrow">Try it</p>
+  <h1>A pretend passkey</h1>
+  <p class="lead">Use this page to test creating and using a passkey on a site you have saved in Passkey.</p>
+
+  <section class="card">
+    <p class="notice">Made up account only. This page is static and sends nothing anywhere. WebAuthn requires https or localhost.</p>
+    <label for="account">Made up account name</label>
+    <input id="account" name="account" type="text" value="demo-user" autocomplete="username">
+
+    <div class="actions">
+      <button type="button" id="create-btn">Create passkey</button>
+      <button type="button" id="signin-btn" class="secondary">Sign in with passkey</button>
+    </div>
+    <div id="status" class="status" role="status">Ready. Save this site in Passkey first, then choose Create passkey.</div>
+  </section>
+
+  <p class="links">Also try <a href="try.html">the pretend login</a>.</p>
+</main>
+<script>
+(function () {
+  var accountInput = document.getElementById("account");
+  var createBtn = document.getElementById("create-btn");
+  var signinBtn = document.getElementById("signin-btn");
+  var status = document.getElementById("status");
+  var lastRawId = null;
+
+  function randomBytes(n) {
+    var b = new Uint8Array(n);
+    crypto.getRandomValues(b);
+    return b;
+  }
+
+  function toHex(buf) {
+    var bytes = new Uint8Array(buf);
+    var out = "";
+    for (var i = 0; i < bytes.length; i++) {
+      out += bytes[i].toString(16).padStart(2, "0");
+    }
+    return out;
+  }
+
+  function checkSupport() {
+    if (!window.PublicKeyCredential || !navigator.credentials) {
+      status.textContent = "WebAuthn is not available on this page. Open it over https.";
+      return false;
+    }
+    return true;
+  }
+
+  createBtn.addEventListener("click", async function () {
+    if (!checkSupport()) return;
+    var name = accountInput.value.trim() || "demo-user";
+    status.textContent = "Waiting for passkey creation...";
+    try {
+      var cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: randomBytes(32),
+          rp: { name: "Passkey Test Page", id: location.hostname },
+          user: {
+            id: new TextEncoder().encode(name),
+            name: name,
+            displayName: name
+          },
+          pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+          authenticatorSelection: { userVerification: "discouraged" },
+          timeout: 60000
+        }
+      });
+      lastRawId = cred.rawId;
+      status.textContent = "Passkey created locally for \"" + name + "\".\nCredential ID: " + cred.id + "\nNothing was sent anywhere.";
+    } catch (err) {
+      status.textContent = "Passkey create failed: " + (err && err.name ? err.name + ": " + err.message : String(err));
+    }
+  });
+
+  signinBtn.addEventListener("click", async function () {
+    if (!checkSupport()) return;
+    status.textContent = "Waiting for passkey sign in...";
+    try {
+      var opts = {
+        challenge: randomBytes(32),
+        rpId: location.hostname,
+        userVerification: "discouraged",
+        timeout: 60000
+      };
+      if (lastRawId) {
+        opts.allowCredentials = [{ type: "public-key", id: lastRawId }];
+      }
+      var assertion = await navigator.credentials.get({ publicKey: opts });
+      var sigHex = toHex(assertion.response.signature).slice(0, 32);
+      status.textContent = "Passkey sign in succeeded locally.\nCredential ID: " + assertion.id + "\nSignature prefix: " + sigHex + "...\nNothing was sent anywhere.";
+    } catch (err) {
+      status.textContent = "Passkey sign in failed: " + (err && err.name ? err.name + ": " + err.message : String(err));
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "date": "25 December 2026",
+  "date": "26 December 2026",
   "statuses": {
     "Repeatable": "Tested already, and a one command rerun exists, so it can be repeated cheaply and also counts as a sub requirement of larger tests.",
     "Tested": "Run and recorded once. No cheap automated rerun yet.",
@@ -1715,6 +1715,34 @@
       "Tested",
       "Model",
       "25 December 2026. Companion 0.14 ships the first login page fix, a 10 second press window after Approve, and prompt fixes for Dark Reader, selected text and one frozen tab. Built twice byte identical from 111c6bc37 with pinned Go 1.24.4. Fast tier 38 of 38, all Go tests pass with no race, Wine has only the 2 known failures, Chromium 143 and Firefox 162 T17 132 of 132 each, 9-pair zoom matrix 9 of 9 on Chrome 159, Windows 11 Home VM 72 of 72 (upgrades from 0.7 to 0.13). Published v0.14: 11 of 11 downloaded hashes matched, the signature verified and published 0.13 self-updated to 0.14 from GitHub on Linux with a simulated key. The four earlier fixes were also used in Chrome on a real PC with an RP2040-Zero practice board. Not run: RP2350 board, real Windows PC, KWallet, Windows self-update from live GitHub."
+    ],
+    [
+      "R248",
+      "Setup window: a local page in the browser walks through install, key, extension and a practice login",
+      "Repeatable",
+      "Model",
+      "26 December 2026. `passkey setup`, or starting the downloaded program with no arguments, serves a page only on this computer. Clicked through in headless Chromium with a simulated key from install to the practice page, and closing the page ends the program (6 of 6). Windows 11 Home VM without a key: double click, install, second run, upgrade from 0.14, close, reload and uninstall (6 of 6). Not run: a real key on Windows, a real Linux desktop. Shipped in release v0.15."
+    ],
+    [
+      "R249",
+      "Linux: use the key right after install, without logging out",
+      "Tested",
+      "Host software",
+      "26 December 2026. The installer adds a temporary udev rule that gives only the installing user access and clears other accounts first. Debian 13 VM with a simulated USB key, three rounds: the user could open the key at once, after replugging and after a restart; another user and the login screen's account could not. An earlier round found the login screen's account could get access after a device change event; fixed and retested. Without `setfacl`, and on NixOS, logging out is still needed. Not run: a real computer. Shipped in release v0.15."
+    ],
+    [
+      "R250",
+      "Approval box on redirected login pages, after expiry, Cancel or a missed press, and after clicking away",
+      "Repeatable",
+      "Synthetic page",
+      "25 and 26 December 2026. The box works when a login page changes its address without reloading, comes back without a page reload, closes on a click outside and reopens on a click in the username box, also with another saved account. A lost request is replaced and Chrome's screenshot limit is waited out once. The full regression on the final code passed in Chromium and Firefox (T17 design 70, flow 21, guard 31, hostile 10; N12 8; N14 9; T15 103 and 102 with one Chrome-only case not run in Firefox). Not tested on real sites by a script. Shipped in release v0.15."
+    ],
+    [
+      "R251",
+      "Signed release v0.15 (companion 0.15, firmware 0.11, index seq 13), Windows 11 VM 76/77 and live self-update",
+      "Tested",
+      "Model",
+      "26 December 2026. Companion 0.15 ships the setup window, Linux use without logging out, the approval box fixes and a dimmer default idle light in the editor. Built twice byte identical. Go tests pass, installer tests pass, upgrades from published 0.7 to 0.14 passed with GNOME Keyring (16, 1 skipped), zoom matrix 9 of 9, Windows 11 Home VM 76 of 77 (the miss was a timing fault in the test's own console handling). Published v0.15: 11 of 11 downloaded hashes matched, the signature verified and published 0.14 self-updated to 0.15 from GitHub on Linux with a simulated key. Not run: RP2350 board, real Windows PC, KWallet, Windows self-update from live GitHub."
     ]
   ]
 }
