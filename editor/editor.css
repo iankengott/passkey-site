@@ -22,19 +22,76 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:17px}
 .brand-mark{display:grid;place-items:center;width:30px;height:30px;background:var(--fill);color:var(--on-fill);font-size:15px}
 .brand small{display:block;color:var(--ink3);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
-.chip{border:1.5px solid var(--line2);padding:2px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chip{border:1.5px solid var(--line2);padding:2px 8px;font-size:12px;color:var(--ink2)}
 .chip.fill{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
 .chip.warn{border-style:dashed;color:var(--pen);border-color:var(--ink)}
 
-/* page grid */
-.ed{max-width:1500px;margin:0 auto;padding:16px var(--gut) 40px;display:grid;grid-template-columns:minmax(360px,460px) minmax(0,1fr);gap:20px;align-items:start}
-.col-left,.col-right{display:flex;flex-direction:column;gap:16px;min-width:0}
+/* page: the heading, one status, two cards, More settings, and a save bar that stays in view */
+.ed{max-width:1500px;margin:0 auto;padding:22px var(--gut) 32px}
+.intro{margin-bottom:18px}
+.intro h1{font-size:clamp(22px,4vw,34px);line-height:1.15;margin-bottom:8px}
+.intro .lead{max-width:62ch;color:var(--ink2);font-size:15px;margin:0}
+.start{max-width:760px;padding:18px 20px 20px!important}
+.start h2{font-size:20px;margin-bottom:12px}
+.steps{list-style:none;margin:0 0 18px;padding:0;counter-reset:st;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li>span{padding-top:4px}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:32px;height:32px;background:var(--fill);color:var(--on-fill)}
+.steps:has(li:only-child) li{display:block}
+.steps:has(li:only-child) li::before{display:none}
+.try{border-top:1px dashed var(--line2);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.try p{margin:0;color:var(--ink2);max-width:46ch}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.state{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:16px;font-size:15px}
+.state p{margin:0;flex:0 1 auto;max-width:80ch}
+.dot{width:12px;height:12px;flex:none;border:2px solid var(--ink)}
+.dot.on{background:#3ddc68;border-color:#3ddc68}
+.settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"light box" "more box" "save save";grid-template-rows:auto 1fr auto;gap:20px;align-items:start}
+.a-light{grid-area:light}.a-box{grid-area:box;position:sticky;top:74px}.a-more{grid-area:more;min-width:0}.savebar{grid-area:save}
+.ed:not(.more-open) .adv{display:none}
+.simple{display:flex;flex-direction:column;gap:18px}
+.a-box .hint{margin-bottom:12px}.a-box .simple{margin-bottom:14px}
+.simple .field>.lbl,.simple .field>label{font-size:15px}
+.simple .field{gap:8px}
+.simple output{color:var(--ink2)}
+.light-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center}
+.keypic{position:relative;width:88px;height:34px;border:2px solid var(--ink);background:var(--paper)}
+.keypic::before{content:"";position:absolute;left:100%;top:6px;width:14px;height:18px;border:2px solid var(--ink);border-left:0;margin-left:0}
+.keypic{width:74px;margin-right:18px}
+.keypic::after{content:"";position:absolute;right:10px;top:9px;width:12px;height:12px;border:2px solid var(--line2)}
+.keypic .led{position:absolute;left:10px;top:7px}
+.keypic .ring{position:absolute;left:7px;top:4px;width:22px;height:22px;border-radius:50%;border:2px solid var(--c)}
+.keypic .ring.none{border:2px dashed var(--line2)}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset button,.chipset label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 11px;border:1.5px solid var(--line2);box-shadow:none;font-size:14px;cursor:pointer;position:relative;background:var(--paper)}
+.chipset button:hover{background:var(--paper3);color:var(--ink)}
+.chipset i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c)}
+.chipset [aria-pressed=true],.chipset .on{border-color:var(--pen);background:var(--paper3);outline:2px solid var(--pen);outline-offset:0}
+.chipset i.none{background:transparent;border:2px solid var(--ink3)}
+.chipset label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.chipset label:focus-within{outline:2px dashed var(--pen);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;color:var(--ink3);font-size:12px;margin-top:-6px}
+.savebar{position:sticky;bottom:0;z-index:15;background:var(--sheet);border:1.5px solid var(--ink);padding:12px 14px}
+.save-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.save-in p{margin:0;flex:1 1 220px;min-width:0;color:var(--ink2)}
+.save-in p.good{color:#7dea9a}.save-in p.bad{color:var(--pen)}
+.save-in button{min-height:44px;padding:8px 18px;font-size:15px}
+.more-btn{width:100%;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between;text-align:left;padding:12px 14px;font-size:17px}
+.more-btn small,.mrow-h small{font-size:12.5px;color:var(--ink3)}
+.more-btn:hover small,.mrow-h:hover small{color:inherit}
+.more-btn span::before,.mrow-h>span::before{content:"+";display:inline-block;width:1.3em}
+.more-btn[aria-expanded=true] span::before,.mrow-h[aria-expanded=true]>span::before{content:"-"}
+.more{margin-top:14px;display:flex;flex-direction:column;gap:14px}
+#tabs h3{margin:16px 0 8px}#tabs h3:first-child{margin-top:4px}
+.mrow{border:1.5px solid var(--line2);background:var(--sheet);margin-top:-1.5px}
+.mrow-h{width:100%;border:0;box-shadow:none;text-align:left;display:flex;flex-wrap:wrap;gap:0 14px;justify-content:space-between;align-items:baseline;padding:10px 12px;min-height:44px;font-size:15px;scroll-margin:80px 0 90px}
+.mrow-h:active,.more-btn:active{transform:none}
+.mrow .panel{padding:6px 14px 18px}
+
 .pane{background:var(--sheet);border:1.5px solid var(--line2);box-shadow:4px 4px 0 var(--shadow);padding:12px;min-width:0}
 .pane>h2{margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .pane>h2 small{font-size:12px;color:var(--ink3)}
-.intro{color:var(--ink2);font-size:13px;margin-bottom:12px}
-.intro b{font-weight:400;color:var(--ink)}
 
 /* buttons */
 button{background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--shadow);padding:5px 10px;min-height:34px;cursor:pointer;transition:transform .12s}
@@ -49,8 +106,7 @@ button.small{min-height:26px;padding:1px 7px;font-size:12px;box-shadow:2px 2px 0
 .seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--fill);color:var(--on-fill)}
 .seg button+button{border-left:1.5px solid var(--line2)}
 
-/* tabs and fields */
-.tabs{margin-bottom:12px}
+/* fields */
 .panel{display:flex;flex-direction:column;gap:12px}
 .group{border-top:1px dashed var(--line2);padding-top:10px;display:flex;flex-direction:column;gap:12px}
 .group:first-child{border-top:0;padding-top:0}
@@ -63,10 +119,6 @@ button.small{min-height:26px;padding:1px 7px;font-size:12px;box-shadow:2px 2px 0
 .field.bad .err{display:block}
 .field.bad input,.field.bad select{border-style:dashed;border-color:var(--pen)}
 .field.bad>label::after,.field.bad>.lbl::after{content:"PROBLEM";font-size:11px;background:var(--pen);color:var(--on-fill);padding:0 5px}
-.badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 5px;border:1px solid var(--ink2);color:var(--ink2);white-space:nowrap;flex:none}
-.badge.b-editable{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
-.badge.b-limited{border-style:solid}
-.badge.b-locked{border-style:dashed;color:var(--ink3);border-color:var(--ctl)}
 input[type=text],input[type=number],select{background:var(--paper);border:1.5px solid var(--line2);border-radius:0;padding:5px 7px;min-height:32px;width:100%;color:var(--ink)}
 select option{background:#fff;color:#111}
 input[type=number]{width:74px;flex:none}
@@ -100,10 +152,10 @@ input[type=checkbox]{accent-color:var(--fill);width:18px;height:18px;flex:none}
 .pname{font-size:13px;min-width:0;overflow-wrap:anywhere}
 .pname small{color:var(--ink3);font-size:11px;margin-left:4px}
 .pctl{display:flex;gap:4px;align-items:center}
-.pctl label{display:flex;gap:4px;align-items:center;font-size:11px;color:var(--ink2)}
+.pctl label{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--ink2)}
 
 /* LED table */
-.led-row{display:grid;grid-template-columns:22px minmax(80px,1fr) 38px minmax(78px,96px);gap:6px;align-items:center;font-size:12px}
+.led-row{display:grid;grid-template-columns:22px minmax(80px,1fr) 38px;gap:6px;align-items:center;font-size:13px}
 .led-row .nm{min-width:0;overflow-wrap:anywhere}
 .led-row.bad .nm{color:var(--pen)}
 .led{width:16px;height:16px;border-radius:50%;background:var(--c,#fff);border:1px solid #000;box-shadow:0 0 calc(var(--glow,6)*1px) var(--c,#fff)}
@@ -220,7 +272,7 @@ details.sample .toolbar{margin:8px 0 0}
 .vlist button{justify-self:start}
 .ok-line{font-size:13px;color:var(--ink2);border:1.5px solid var(--line2);padding:6px 8px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--pen);color:var(--on-fill);padding:8px 12px;max-width:min(92vw,520px);font-size:13px;z-index:60;box-shadow:4px 4px 0 var(--shadow)}
+.toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);background:var(--pen);color:var(--on-fill);padding:8px 12px;max-width:min(92vw,520px);font-size:13px;z-index:60;box-shadow:4px 4px 0 var(--shadow)}
 dialog{background:var(--sheet);color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--shadow);max-width:min(94vw,640px);padding:16px;font:13px/1.5 var(--mono)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog h2{margin-bottom:8px}
@@ -236,16 +288,20 @@ dialog .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .scenes{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
 
 @media (max-width:980px){
-  .ed{grid-template-columns:minmax(0,1fr)}
-  .col-right{order:-1}
-  .stage-sticky{position:static}
+  .handle{min-height:40px}
+  .settings{grid-template-columns:minmax(0,1fr);grid-template-areas:"light" "box" "more" "save";grid-template-rows:none}
+  .a-box{position:static}
 }
 @media (max-width:520px){
   body{font-size:13px}
   .pane{padding:10px}
   .two{grid-template-columns:1fr}
-  .chips{margin-left:0}
-  .led-row{grid-template-columns:22px minmax(70px,1fr) 38px 96px}
+  .ed{padding-top:14px}
+  .start{padding:14px 14px 16px!important}
+  .light-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .savebar{padding:8px 10px;margin:0 -4px}
+  .save-in p{order:-1;flex-basis:100%;font-size:13px}
+  .save-in button{flex:1 1 auto}
   .sites li{grid-template-columns:30px 1fr}
   .sites .pctl{grid-column:2;grid-row:auto}
   .page{padding:12px}

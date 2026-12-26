@@ -352,12 +352,12 @@
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.css",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "e0bb7449fef5deb282dd4132c1883544618d01dc3e661b3b45ff2b3bdc00cd96"
+    "sha256": "cdea3b289259b99e0824f4ba5f7bc50762231058b40485775dc8f45160b2eefa"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/editor.js",
     "role": "Key editor page file (N39), staged from passkey-key-editor/editor",
-    "sha256": "e83fc8fe51dbca8d6094443a24fc61ac476e03d7cf4e266b4ed3450bf2cf479c"
+    "sha256": "3c6fcc569c0c491459c24ff4644d3b1a75d4327b71c6af07bfde851f15369e74"
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/schema-data.js",
@@ -391,13 +391,13 @@
   },
   {
     "path": "analysis/n39-key-editor/site-page/editor/index.html",
-    "role": "Key editor page (N39), wrapped in the site header, navigation, introduction and footer by build.py",
-    "sha256": "678e7bcc7e3d59177e7b7a44eb9c55d5f0dd9a542f4e253068496a9fce851653"
+    "role": "Key editor page (N39), wrapped in the site header, navigation and footer by build.py",
+    "sha256": "bdf5d3e4717fd684585e4ac0eaf20953a0449a495cb0ecdbfaa34ac15da252fb"
   },
   {
     "path": "analysis/demo-site/media/editor/site-frame.css",
     "role": "Site frame styles for the key editor page (N38 look, phone width)",
-    "sha256": "32d48448b9ae65fa2b0cb7834412909d11a138bda5339f00a76ee6adb1898d2f"
+    "sha256": "437d8211351fe9d81a0575c568fe3b9a48f091e96dd54444c9fd3139633b923d"
   },
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.15/SHA256SUMS",
@@ -422,7 +422,7 @@
   {
     "path": "analysis/demo-site/media/guides/images.json",
     "role": "Web-size copies of the guide pictures: source hashes, tool and sizes",
-    "sha256": "8b7acea83d78cf4da3fec78e59f6a9a1e827a7c6840551e70f1beae2e9f9fb6d"
+    "sha256": "f579d1b4368c4135ac9e8d2b47dba100ecdbd437576ae385855bffad3efeda62"
   },
   {
     "path": "analysis/n34-walkthroughs/screenshots/android/a16-01-main-unpaired.png",
@@ -600,14 +600,19 @@
     "sha256": "41be2852557177a2fdfca9a05cf60fbdf9bcb94cc88d54f598b1e5d3bf5315c7"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/settings/01-editor-key-mode-simulator-n39.png",
+    "path": "analysis/n34-walkthroughs/screenshots/settings/03-editor-demo-mode.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "3f97f74565e7a2dd97215f9c0bf348c0fcaedd15a38e20dd947e0ab2ae5c6b0a"
+    "sha256": "3cf72b7dbd44a80d40c2f8d5cbfeb96989ce572ccb96be9be0e4a62a5429a102"
   },
   {
-    "path": "analysis/n34-walkthroughs/screenshots/settings/02-editor-write-dialog-n39.png",
+    "path": "analysis/n34-walkthroughs/screenshots/settings/04-editor-key-mode.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "38dd360edad318f1f0580963f69f1bab433136987fc2b7d988e168017f4ea461"
+    "sha256": "1eeb293d60d4ea817f868cff3e8ca52c0ac91b5a4091bda118d865f87136d01d"
+  },
+  {
+    "path": "analysis/n34-walkthroughs/screenshots/settings/05-editor-save-dialog.png",
+    "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
+    "sha256": "0f8219f8cfe21d942c22918b8467862a9f5320df53135c090bee660ee810d807"
   },
   {
     "path": "analysis/n34-walkthroughs/screenshots/update/02-approval-card-with-update-line.png",
@@ -633,11 +638,6 @@
     "path": "analysis/n34-walkthroughs/screenshots/update/06-went-back.png",
     "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
     "sha256": "051eae3daf981825a742f55169ff3484c53131457efd9f7f73b41ce6a9932fb6"
-  },
-  {
-    "path": "analysis/n34-walkthroughs/screenshots/v06/editor-demo-desktop.png",
-    "role": "Guide picture (the original is not published; assets/guides holds a web-size copy)",
-    "sha256": "ecfcd4f25a0636a22ee9cdf0e14f9ec4db0a39b9cceb81f315fd9c204853a32d"
   },
   {
     "path": "analysis/n34-walkthroughs/screenshots/v06/popup-key-settings-n39-drawn.png",
@@ -732,12 +732,12 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "7f898f4f571ebb10c2cb0e96662011faccf7d5cec0b7327359e1683bed5f7b7d"
+    "sha256": "42addd74c0717959f897ffaf2b3808e4378ed9a6116f641d360a84d7adad3a15"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "ffd92d75af819320024ef20e2eec52a28f586188a57da380ceeed15a84b8c7f0"
+    "sha256": "4edcb5882d1259b9339855455ad23a7415b20782541fdfd21e4461ec47fe57d9"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",

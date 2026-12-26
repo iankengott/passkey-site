@@ -11,80 +11,107 @@
 <body>
 <header class="top"><div class="top-in"><a class="brand" href="../index.html" aria-label="Passkey home"><span class="brand-mark" aria-hidden="true">P</span><span>Passkey<small>a one-person project</small></span></a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../compatibility.html">Compatibility</a><a href="../security.html">Security</a><a href="../docs.html">Docs</a><a href="../editor/index.html" aria-current="page">Edit key</a><a class="nav-buy" href="../store.html">Store</a></nav></div></header>
 
-<section class="intro" aria-labelledby="h-intro">
-  <h1 id="h-intro">Edit your key</h1>
-  <p class="lead">Change how the approval card looks, what it says, and how the key’s light blinks. Every change has to pass the safety checks, so a card can never hide which site you are approving.</p>
-  <p class="mode-note" id="mode-note">This page starts in demo mode, on made-up sample data, and sends nothing anywhere. Key mode, which reads and changes your own key, needs the Passkey program and browser extension installed on this computer. <a href="../guides.html">Setup guides</a>. <a href="../compatibility.html">What works where</a>. The Backup tab in key mode arrived in release v0.7 with firmware 0.11.</p>
-  <div class="chips" aria-label="Status">
-      <span class="chip fill">Editor</span>
-      <span class="chip warn">Demo mode, not connected to a key</span>
-      <span class="chip" id="chip-key">Demo key 0000-DEMO</span>
-      <span class="chip" id="chip-state">Checks: starting</span>
-    </div>
-</section>
-
 <main class="ed" id="main">
-  <div class="col-left">
-    <section class="pane" aria-labelledby="h-edit">
-      <h2 id="h-edit">Edit <small>fake data, saved only in this page</small></h2>
-      <div class="seg tabs" role="tablist" id="tabs" aria-label="Settings groups"></div>
-      <div class="panel" id="panel" role="tabpanel" tabindex="-1"></div>
-    </section>
-  </div>
+  <section class="intro" aria-labelledby="h-intro">
+    <h1 id="h-intro">Edit your key</h1>
+    <p class="lead">Change the light on your key, and the box that asks you to approve a sign in.</p>
+  </section>
 
-  <div class="col-right">
-    <section class="pane stage-sticky" aria-labelledby="h-prev">
-      <h2 id="h-prev">Live preview <small id="prev-sub"></small></h2>
-      <div class="toolbar">
-        <div class="seg" id="seg-state" role="group" aria-label="Prompt state"></div>
-        <select id="sel-variant" aria-label="Refusal kind" class="w-auto" hidden></select>
-        <div class="seg" id="seg-surface" role="group" aria-label="Where the prompt appears"></div>
-        <div class="seg" id="seg-width" role="group" aria-label="Card width"></div>
-      </div>
-      <details class="sample">
-        <summary>Sample request</summary>
+  <!-- One of these four shows at a time. editor.js picks it. With no Passkey extension it is the first. -->
+  <section class="pane start" id="view-setup" aria-labelledby="h-setup">
+    <h2 id="h-setup">No key connected</h2>
+    <div id="mode-note">
+      <ol class="steps">
+        <li><span>Install Passkey. Your key needs the Passkey program and browser extension installed on this computer. <a href="../guides.html">Setup guides</a></span></li>
+        <li><span>Plug in your key, then reload this page.</span></li>
+      </ol>
+      <div class="try"><p>No key yet? Look around in demo mode, with made-up sample data.</p><button type="button" id="btn-demo">Try the demo</button></div>
+    </div>
+  </section>
+  <section class="pane start" id="view-looking" role="status" hidden><h2>Looking for your key...</h2></section>
+  <section class="pane start" id="view-nokey" aria-labelledby="h-nokey" hidden>
+    <h2 id="h-nokey"></h2>
+    <ol class="steps" id="nokey-steps"></ol>
+    <div class="btnrow"><button type="button" class="primary" id="btn-again">Check again</button><button type="button" id="btn-demo2">Try the demo</button></div>
+  </section>
+  <section class="state" id="view-state" role="status" hidden>
+    <span class="dot" id="state-dot" aria-hidden="true"></span>
+    <p id="state-text"></p>
+    <button type="button" id="btn-rollback" hidden>Go back to last good</button>
+    <button type="button" id="btn-connect" hidden>Connect a key</button>
+  </section>
+
+  <div class="settings" id="settings" hidden>
+    <section class="pane a-light" aria-labelledby="h-light">
+      <h2 id="h-light">Key light</h2>
+      <div class="simple" id="simple-light"></div>
+    </section>
+
+    <section class="pane a-box" aria-labelledby="h-box">
+      <h2 id="h-box">Approval box</h2>
+      <p class="hint">This box asks you before Passkey signs you in.</p>
+      <div class="simple" id="simple-box"></div>
+      <details class="sample adv">
+        <summary>Preview options</summary>
         <div class="toolbar">
+          <div class="seg" id="seg-state" role="group" aria-label="What the box is asking"></div>
+          <select id="sel-variant" aria-label="Why it was refused" class="w-auto" hidden></select>
+          <div class="seg" id="seg-surface" role="group" aria-label="Where the box appears"></div>
+          <div class="seg" id="seg-width" role="group" aria-label="Box width"></div>
           <label class="grp">Site <select id="sel-site" class="w-auto"></select></label>
-          <label class="tog"><input type="checkbox" id="ck-frame"> Inside another site's frame</label>
-          <label class="tog"><input type="checkbox" id="ck-get"> Form uses GET</label>
-          <label class="tog"><input type="checkbox" id="ck-update" checked> Key update waiting</label>
-          <label class="grp">Approve is disabled because <select id="sel-reason" class="w-auto"></select></label>
-          <label class="tog"><input type="checkbox" id="ck-locks"> Mark what is locked</label>
-          <button type="button" class="small" id="btn-shade">Draw another shade</button>
+          <label class="tog"><input type="checkbox" id="ck-frame"> Login is inside another site</label>
+          <label class="tog"><input type="checkbox" id="ck-get"> Site puts the password in its address</label>
+          <label class="tog"><input type="checkbox" id="ck-update"> Key update waiting</label>
+          <label class="grp">Approve is off because <select id="sel-reason" class="w-auto"></select></label>
+          <label class="tog"><input type="checkbox" id="ck-locks"> Mark what cannot be changed</label>
+          <button type="button" class="small" id="btn-shade">Draw another background</button>
         </div>
+        <div class="scenes" id="scenes" aria-label="Examples"></div>
       </details>
       <div class="stage" id="stage" aria-live="polite"></div>
-      <div class="shade-cap" id="shade-cap"></div>
-      <div class="notes" id="notes"></div>
+      <div class="shade-cap adv" id="shade-cap"></div>
+      <div class="notes adv" id="notes"></div>
     </section>
 
-    <section class="pane" aria-labelledby="h-check">
-      <h2 id="h-check">Checks <small id="check-sub"></small></h2>
-      <div id="checks"></div>
-      <div class="actions">
-        <button type="button" class="primary" id="btn-update">Update</button>
-        <button type="button" id="btn-reset">Reset to defaults</button>
-        <button type="button" id="btn-revert">Undo my changes</button>
-        <button type="button" id="btn-rollback" hidden>Go back to last good</button>
-        <button type="button" id="btn-import">Import file</button>
-        <input type="file" id="file-import" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Import a settings file">
+    <section class="a-more" aria-labelledby="btn-more">
+      <button type="button" class="more-btn" id="btn-more" aria-expanded="false" aria-controls="more"><span>More settings</span><small>Every light, the approval box, sounds, nicknames, backup</small></button>
+      <div class="more" id="more" hidden>
+        <div id="tabs"></div>
+        <div class="panel" id="panel" hidden></div>
+        <details class="sample tech">
+          <summary>Technical details</summary>
+          <div class="chips" aria-label="Status">
+            <span class="chip warn">Demo mode, not connected to a key</span>
+            <span class="chip" id="chip-key">Demo key 0000-DEMO</span>
+            <span class="chip" id="chip-state">Checks: starting</span>
+          </div>
+          <div id="check-notes"></div>
+        </details>
       </div>
-      <p class="hint mt8">In demo mode Update exports the settings as a file and sends nothing. With the Passkey software installed it writes to your key.</p>
+    </section>
+
+    <section class="savebar" aria-label="Save">
+      <div id="checks"></div>
+      <div class="save-in">
+        <button type="button" class="primary" id="btn-update">Save</button>
+        <button type="button" id="btn-revert" hidden>Undo changes</button>
+        <p id="save-msg" role="status"></p>
+      </div>
     </section>
   </div>
 </main>
+<input type="file" id="file-import" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Open a settings file" hidden>
 
 <section class="foot" aria-label="About this page">
-  <p>Key editor (N39). In demo mode the sites and accounts are made up. The page makes no network requests, and it never talks to a key itself: only the Passkey extension does, after you confirm in its own window and press the key. Departure Mono is by Helena Zhang, SIL Open Font License.</p>
-  <div class="scenes" id="scenes" aria-label="Quick scenes"></div>
+  <p>This page cannot change your key by itself. The Passkey extension does it, after you confirm in its own window and press the key. Departure Mono is by Helena Zhang, SIL Open Font License.</p>
 </section>
 <footer><div class="foot-in"><nav aria-label="Footer"><a href="../store.html">Reserve a key</a><a href="../guides.html">Setup guides</a><a href="../docs.html">Docs</a><a href="../editor/index.html">Edit your key</a><a href="../compatibility.html#works">What does not work?</a><a href="../security.html#evidence">Test evidence</a><a href="../assets/sources.json">Source record</a></nav><p class="foot-made">Made by Ian Kengott. Contact: <a href="mailto:iankengott@usf.edu">iankengott@usf.edu</a>. <span class="fine">Passkey, formerly Skeleton Key. No analytics, accounts or credential collection.</span></p><p class="foot-legal">Google, Google Chrome, ChatGPT, OpenAI, Spotify, Discord and Microsoft Outlook are trademarks of their owners. No affiliation or endorsement. Product screens are recreations.</p></div></footer>
 
 <dialog id="dlg-update" aria-labelledby="dlg-h"></dialog>
 <dialog id="dlg-reset" aria-labelledby="dlg-reset-h">
-  <h2 id="dlg-reset-h">Reset everything to defaults?</h2>
-  <p>This replaces every setting on this page with the factory settings: the default amber look, the shipped wording, the shipped LED colours. Site nicknames are cleared. Nothing on a key changes until you press Update.</p>
-  <div class="btnrow"><button type="button" class="primary" id="reset-yes">Reset</button><button type="button" id="reset-no">Keep my settings</button></div>
+  <h2 id="dlg-reset-h">Reset everything?</h2>
+  <p id="reset-text"></p>
+  <div class="btnrow"><button type="button" class="primary" id="reset-yes">Reset everything</button><button type="button" id="reset-no">Keep my settings</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
