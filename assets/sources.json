@@ -732,12 +732,12 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "1ccd3d41204ea6a823c01214b5b4ebb7b0a1baf2071e5a1cdc66836af5f5cc34"
+    "sha256": "7f898f4f571ebb10c2cb0e96662011faccf7d5cec0b7327359e1683bed5f7b7d"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "90afec11352ecc503b559cc3ee05cde37de4b08ae50e7367d5663de7cc14d8d0"
+    "sha256": "ffd92d75af819320024ef20e2eec52a28f586188a57da380ceeed15a84b8c7f0"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
