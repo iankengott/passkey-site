@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'sha256-EB3S9msfsf47r36J4VIFHsYyNQLQKQGvQQaKVdhRzAU='; script-src 'sha256-txBU/M6rn0PX6CrAYY2FOb5+9oOij43Tj5V0Cq/zmJQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'sha256-EB3S9msfsf47r36J4VIFHsYyNQLQKQGvQQaKVdhRzAU='; script-src 'sha256-Gwk+WDJYQxfFjpHivCeEZFsS0/Dm3aT9TTVAVfFwHFg='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
@@ -63,7 +63,7 @@ button.secondary:hover{background:var(--s4);border-color:var(--ink)}
   <p class="lead">Use this page to test creating and using a passkey on a site you have saved in Passkey.</p>
 
   <section class="card">
-    <p class="notice">Made up account only. This page is static and sends nothing anywhere. WebAuthn requires https or localhost.</p>
+    <p class="notice">Made up account only. This page sends nothing anywhere. It keeps the ID of your test passkey in this browser, so sign in still works after a reload. WebAuthn requires https or localhost.</p>
     <label for="account">Made up account name</label>
     <input id="account" name="account" type="text" value="demo-user" autocomplete="username">
 
@@ -82,7 +82,26 @@ button.secondary:hover{background:var(--s4);border-color:var(--ink)}
   var createBtn = document.getElementById("create-btn");
   var signinBtn = document.getElementById("signin-btn");
   var status = document.getElementById("status");
-  var lastRawId = null;
+  var STORE_KEY = "passkey-demo-id";
+  var lastRawId = loadId();
+
+  // Keep the passkey ID (not a secret) in this browser, as base64.
+  function loadId() {
+    try {
+      var saved = localStorage.getItem(STORE_KEY);
+      return saved ? Uint8Array.from(atob(saved), function (c) { return c.charCodeAt(0); }) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveId(buf) {
+    try {
+      localStorage.setItem(STORE_KEY, btoa(String.fromCharCode.apply(null, new Uint8Array(buf))));
+    } catch (err) {
+      // Storage is blocked. The ID then lasts until the page is reloaded.
+    }
+  }
 
   function randomBytes(n) {
     var b = new Uint8Array(n);
@@ -127,6 +146,7 @@ button.secondary:hover{background:var(--s4);border-color:var(--ink)}
         }
       });
       lastRawId = cred.rawId;
+      saveId(cred.rawId);
       status.textContent = "Passkey created locally for \"" + name + "\".\nCredential ID: " + cred.id + "\nNothing was sent anywhere.";
     } catch (err) {
       status.textContent = "Passkey create failed: " + (err && err.name ? err.name + ": " + err.message : String(err));
@@ -135,17 +155,19 @@ button.secondary:hover{background:var(--s4);border-color:var(--ink)}
 
   signinBtn.addEventListener("click", async function () {
     if (!checkSupport()) return;
+    if (!lastRawId) {
+      status.textContent = "Create a passkey first.";
+      return;
+    }
     status.textContent = "Waiting for passkey sign in...";
     try {
       var opts = {
         challenge: randomBytes(32),
         rpId: location.hostname,
         userVerification: "discouraged",
-        timeout: 60000
+        timeout: 60000,
+        allowCredentials: [{ type: "public-key", id: lastRawId }]
       };
-      if (lastRawId) {
-        opts.allowCredentials = [{ type: "public-key", id: lastRawId }];
-      }
       var assertion = await navigator.credentials.get({ publicKey: opts });
       var sigHex = toHex(assertion.response.signature).slice(0, 32);
       status.textContent = "Passkey sign in succeeded locally.\nCredential ID: " + assertion.id + "\nSignature prefix: " + sigHex + "...\nNothing was sent anywhere.";

@@ -732,12 +732,12 @@
   {
     "path": "analysis/n34-walkthroughs/GUIDE-LINUX.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "42addd74c0717959f897ffaf2b3808e4378ed9a6116f641d360a84d7adad3a15"
+    "sha256": "a11a21a6788f888d07a0b235436ef48405c90db3b50ebe50b4a0876b993d622a"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-WINDOWS.md",
     "role": "Setup guide, the single source of the guide page",
-    "sha256": "4edcb5882d1259b9339855455ad23a7415b20782541fdfd21e4461ec47fe57d9"
+    "sha256": "40bf0c6dcf5577b9a34d349717e182c3e0440ac03e501594449145413f280c64"
   },
   {
     "path": "analysis/n34-walkthroughs/GUIDE-ANDROID.md",
@@ -802,7 +802,7 @@
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.15-notes/RELEASE-NOTES-v0.15.md",
     "role": "Docs page docs/release-notes-v0-15.html, its single source",
-    "sha256": "e04727ef7bceab497b8563405ae58a1ed01836e29ff972e05366108013aab7ed"
+    "sha256": "7d848921c1920b5f19c5d1248c029a16c5aa1f2d44357f3b743fe9b66965ee73"
   },
   {
     "path": "analysis/n32-first-use-onboarding/build/publish-v0.14-notes/RELEASE-NOTES-v0.14.md",
