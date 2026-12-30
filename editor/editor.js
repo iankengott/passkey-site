@@ -66,7 +66,7 @@
     window.addEventListener('message', e => { if (e.source !== window || e.origin !== window.location.origin || !e.data || e.data.channel !== 'pk-editor-reply') return; const f = pend.get(e.data.id); if (f) { pend.delete(e.data.id); f(e.data.result); } });
     return {
       available: () => document.documentElement.getAttribute('data-passkey-editor-bridge') === '1',
-      call: (op, doc) => new Promise(res => { const id = 'r' + (++n); pend.set(id, res); window.postMessage({ channel: 'pk-editor', id, op, document: doc }, window.location.origin); setTimeout(() => { if (pend.delete(id)) res({ error: 'NoAnswer' }); }, 200000); }),
+      call: (op, doc, wait = 200000) => new Promise(res => { const id = 'r' + (++n); pend.set(id, res); window.postMessage({ channel: 'pk-editor', id, op, document: doc }, window.location.origin); setTimeout(() => { if (pend.delete(id)) res({ error: 'NoAnswer' }); }, wait); }),
     };
   })();
   const FACTORY = () => clone(THEMES['classic-blue']);
@@ -535,7 +535,9 @@
     SIMPLE_HOOKS.push(() => { range.value = getp('led.brightness'); out.textContent = getp('led.brightness') + '%'; });
     const bright = simpleField(['led.brightness'], 'Brightness', range, el('div', { class: 'ends' }, el('span', { text: 'Dim' }), el('span', { text: 'Bright' })));
     bright.querySelector('.lbl').append(out);
-    $('#simple-light').replaceChildren(bright, lightRow('waiting', 'When it needs your press', PRESSING, false), lightRow('idle', 'When it is resting', RESTING, true));
+    const resting = lightRow('idle', 'When it is resting', RESTING, true);
+    resting.append(el('div', { class: 'hint', text: 'In Quick mode a faint flash stays even with Off, so you can see that it is on.' }));
+    $('#simple-light').replaceChildren(bright, lightRow('waiting', 'When it needs your press', PRESSING, false), resting);
 
     const custom = el('div', { class: 'hint', text: 'You have your own sizes. Pick one here to replace them.' });
     const sizes = SIZES.map(([name, a, b, c]) => el('button', { type: 'button', onclick: () => { S.theme.fontSize = a; S.theme.smallSize = b; S.theme.siteSize = c; changed(true); } }, name));
@@ -556,6 +558,7 @@
     for (const x of ['setup', 'looking', 'nokey']) $('#view-' + x).hidden = v !== x;
     $('#view-state').hidden = $('#settings').hidden = !work;
     if (v === 'nokey') { const [head, steps] = NO_KEY[why] || NO_KEY.silent; $('#h-nokey').textContent = head; $('#nokey-steps').replaceChildren(...steps.map(x => el('li', {}, el('span', { text: x })))); }
+    paintComputer();
     if (!work) return;
     const on = v === 'key';
     $('#state-dot').className = 'dot' + (on ? ' on' : '');
@@ -564,6 +567,104 @@
       : keyInfo.safe ? 'Your key is connected in safe mode, so it uses the standard look for now. Unplug it and plug it back in to use your settings.'
       : keyInfo.corrupt ? 'Your key is connected. One damaged copy of its settings was skipped.' : 'Your key is connected.';
     $('#btn-connect').hidden = on; $('#btn-rollback').hidden = !on || keyInfo.state !== 'candidate';
+  }
+
+  // ---------------------------------------------------------------- This computer (the words are in this-computer.js)
+  // The page reads the state and asks. The change itself is confirmed in the Passkey window, which this page cannot open, press or draw on.
+  const pc = { state: null, mode: null, asking: false, said: null, readAt: 0, reading: null };
+  // The mode the key was last seen in, so that a key that went back to tap (an update, a restore or a reset does that) is pointed out.
+  const SEEN = 'pk-quick-seen';
+  const seenMode = v => { try { if (v === undefined) return localStorage.getItem(SEEN); localStorage.setItem(SEEN, v); } catch (e) { /* storage may be blocked */ } return pc.seen || null; };
+  // One control of the section: a name and one line on the left, the choices on the right. options: [[value, label], ...]
+  function pcRow({ id, label, hint, options, value, off, pick }) {
+    return el('div', { class: 'pc-row', id }, el('div', {}, el('span', { class: 'lbl', id: id + '-l', text: label }), hint.filter(Boolean).map(t => el('p', { text: t }))),
+      options ? el('div', { class: 'seg', role: 'group', 'aria-labelledby': id + '-l' }, options.map(([v, name]) => el('button', { type: 'button', 'aria-pressed': v === value ? 'true' : 'false', disabled: off, onclick: () => { if (v !== value) pick(v); } }, name))) : null);
+  }
+  function pcCopy(intro, text, again) {
+    const copied = () => toast('Copied.'), byHand = () => toast('Select the text and copy it by hand.');
+    return [el('p', { text: intro }), el('pre', { text }), el('div', { class: 'btnrow' },
+      el('button', { type: 'button', text: 'Copy', onclick: () => { try { navigator.clipboard.writeText(text).then(copied, byHand); } catch (e) { byHand(); } } }),
+      again ? el('button', { type: 'button', text: 'Check again', onclick: () => readComputer() }) : null)];
+  }
+  function paintComputer() {
+    const s = pc.state, m = pc.mode, box = $('#this-computer');
+    // With no usable key the section still shows when this is on, because a lost key must be possible to turn off.
+    const keyless = s && !s.old && (s.on || s.plugged) || m && (m.mode === 'unsupported' || m.mode === 'unsettled' || m.leftover);
+    box.hidden = !(s || m) || !(ui.view === 'key' || ui.view === 'nokey' && (keyless || pc.asking || pc.said));
+    if (box.hidden) return;
+    const wait = pc.asking || !!(s && s.busy);
+    const rows = [];
+    if (s) {
+      const label = 'Use this key to unlock this computer';
+      rows.push(pcRow(s.old ? { id: 'pc-login', label, hint: ['Update Passkey to use this.'] } : {
+        id: 'pc-login', label, value: s.on, options: [[false, 'Off'], [true, 'On']], off: wait || s.locked, pick: v => askComputer(v ? 'computerOn' : 'computerOff'),
+        hint: ["Press the key's button instead of typing your password for admin commands, admin windows and the lock screen. Your password still works.",
+          s.firstTime && 'The first time, a password box from your system will open.'],
+      }));
+    }
+    if (m) {
+      const r = window.PKThisComputer.modeRow(m);
+      const row = pcRow({ id: 'pc-mode', label: 'Quick mode', hint: r.hint, value: r.value, off: wait, options: r.options ? [['tap', 'Tap'], ['quick', 'Quick']] : null,
+        pick: v => askComputer(v === 'quick' ? 'modeQuick' : 'modeTap') });
+      if (r.action) row.firstChild.append(el('button', { type: 'button', class: 'small', text: r.action[0], disabled: wait, onclick: () => r.action[1] === 'check' ? readComputer() : askComputer(r.action[1]) }));
+      rows.push(row);
+    }
+    $('#pc-rows').replaceChildren(...rows);
+    const said = pc.asking ? { kind: '', lines: ['Go on in the Passkey window that opened.'] } : s && s.busy ? { kind: '', lines: ['A Passkey window is already open. Answer or close it first.'] }
+      : pc.said || (s && s.problem && s.problem.length ? { kind: 'bad', lines: s.problem } : null);
+    const add = !!s && !wait && !s.locked && s.otherKey;
+    $('#pc-msg').hidden = !said && !add; $('#pc-msg').className = 'pc-msg ' + (said ? said.kind : '');
+    $('#pc-msg').replaceChildren(...(said ? said.lines.map(t => el('p', { text: t })) : []),
+      ...(add ? [el('p', { text: 'It is on for another key. The key you plugged in is not added yet.' }), el('button', { type: 'button', text: 'Add this key', onclick: () => askComputer('computerOn') })] : []));
+    const copy = wait ? null : s && s.snippet ? { intro: window.PKThisComputer.NIX, text: s.snippet, again: true } : pc.said && pc.said.copy;
+    $('#pc-copy').hidden = !copy; $('#pc-copy').replaceChildren(...(copy ? pcCopy(copy.intro, copy.text, copy.again) : []));
+    const facts = !s || s.old ? [] : [...(s.on ? s.surfaces.map(([n, how]) => n + ': ' + how) : []), ...s.notes];
+    $('#pc-more').hidden = !facts.length; $('#pc-more summary').textContent = s && s.on ? 'Where it works' : 'Good to know';
+    $('#pc-more-in').replaceChildren(el('ul', {}, facts.map(t => el('li', { text: t }))));
+  }
+  // What the key answered about the mode. ours: this page just asked for the change, so its own message says what happened.
+  function takeMode(m, ours) {
+    if (m && m.busy) return;
+    pc.mode = m;
+    if (!m || m.mode !== 'tap' && m.mode !== 'quick') return;
+    if (!ours && m.mode === 'tap' && seenMode() === 'quick') pc.said = { kind: '', lines: [window.PKThisComputer.BACK], copy: null };
+    pc.seen = m.mode; seenMode(m.mode);
+  }
+  function readLogin() {
+    return Bridge.call('computerState', undefined, 30000).then(a => {
+      if (pc.asking) return;
+      const was = pc.state; pc.state = window.PKThisComputer.read(a);
+      if (was && pc.state && was.on !== pc.state.on) pc.said = null; // changed somewhere else: the old message is about something past
+      // Only a Linux computer can have this, so nobody else is told to update for it.
+      if (pc.state && pc.state.old && !(/Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent))) pc.state = null;
+      if (pc.state && pc.state.busy) setTimeout(readComputer, 2000); // another tab has the Passkey window: look again until it is done
+    });
+  }
+  function readComputer(ours) {
+    if (pc.asking || !Bridge.available()) return Promise.resolve();
+    // one after the other: both ask the key
+    return pc.reading ||= readLogin().then(() => pc.asking ? null : Bridge.call('modeState', undefined, 30000).then(a => { if (!pc.asking) takeMode(window.PKThisComputer.readMode(a), ours === true); }))
+      .then(() => { pc.reading = null; pc.readAt = Date.now(); if (!pc.asking) paintComputer(); });
+  }
+  async function askComputer(op) {
+    if (pc.asking || !pc.state && !pc.mode) return;
+    pc.asking = true; pc.said = null; paintComputer();
+    // The system's password box has no time limit, so this waits long.
+    let a; try { a = await Bridge.call(op, undefined, 1800000); } finally { pc.asking = false; }
+    const ofMode = op.startsWith('mode');
+    pc.said = ofMode ? window.PKThisComputer.modeOutcome(a, op) : window.PKThisComputer.outcome(a); pc.readAt = Date.now();
+    if (!ofMode) {
+      const now = a && window.PKThisComputer.read(a.state);
+      if (now && !now.old) pc.state = now;
+    } else {
+      // the answer already says what the key reports, so the row never shows the old mode under the new message
+      const now = a && (window.PKThisComputer.readMode(a) || window.PKThisComputer.readMode(a.state));
+      if (now && !now.busy) takeMode(now, true);
+    }
+    paintComputer();
+    // what is true now: computer login going takes Quick mode's sudo setting with it, and the other way the rows stay right
+    if (pc.reading) await pc.reading;
+    await readComputer(true);
   }
 
   // ---------------------------------------------------------------- the card
@@ -900,8 +1001,9 @@
     CONFIRM_WINDOW_FAILED: 'The Passkey window could not open.',
   };
   async function afterWrite(res) {
-    if (res && res.ok) { const ok = await connect(); buildTabs(); buildPanel(); changed(); say(ok ? 'good' : 'bad', ok ? 'Saved. Your key has the new settings.' : 'Saved, but your key could not be read again. Reload this page.'); return ok; }
+    if (res && res.ok) { const ok = await connect(); buildTabs(); buildPanel(); changed(); readComputer(); say(ok ? 'good' : 'bad', ok ? 'Saved. Your key has the new settings.' : 'Saved, but your key could not be read again. Reload this page.'); return ok; }
     const word = res && (res.errorCode || res.error) || 'no answer';
+    readComputer(); // a write that fails can still change the key's mode, so the row is read again
     // An unknown code can come after the key took the settings, so then the page does not claim that nothing changed.
     say('bad', REFUSALS[word] ? 'Not saved. ' + REFUSALS[word] + (unsaved() ? ' Your changes are still here.' : '') : 'Something went wrong (' + word + '). Reload this page to see what your key holds.');
     return false;
@@ -922,10 +1024,12 @@
     $('#scenes').replaceChildren(el('span', { text: 'Examples:' }), ...SCENES.map(([id, label]) => el('a', { href: '#scene=' + id, text: label })));
     window.addEventListener('hashchange', routeScene);
     const start = () => { result = V.validate(S, SCHEMA); lastGood = clone(S); buildTabs(); buildToolbar(); buildPanel(); changed(); };
-    const key = () => connect().then(ok => { if (ok) start(); });
+    const key = () => connect().then(ok => { if (ok) start(); return readComputer(); });
+    // Back from a terminal, the settings app or another tab: what is on may have changed.
+    window.addEventListener('focus', () => { if ((pc.mode || pc.state && !pc.state.old) && Date.now() - pc.readAt > 5000) readComputer(); });
     if (routeScene()) return;
     if (Bridge.available()) {
-      connect().then(ok => { if (!ok) loadDraft(); start(); });
+      connect().then(ok => { if (!ok) loadDraft(); start(); return readComputer(); });
     } else {
       loadDraft();
       start();

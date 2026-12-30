@@ -41,6 +41,16 @@
     <button type="button" id="btn-connect" hidden>Connect a key</button>
   </section>
 
+  <!-- Things this key does for the computer it is plugged into. editor.js shows it when the Passkey program has the feature. Each control is one .pc-row in
+       #pc-rows, made by pcRow() in editor.js: another control is one more row, with its own hint, and shares the message and copy box below. -->
+  <section class="pane pc" id="this-computer" aria-labelledby="h-pc" hidden>
+    <h2 id="h-pc">This computer</h2>
+    <div class="pc-rows" id="pc-rows"></div>
+    <div class="pc-msg" id="pc-msg" role="status" hidden></div>
+    <div class="pc-copy" id="pc-copy" hidden></div>
+    <details class="sample" id="pc-more" hidden><summary>Where it works</summary><div id="pc-more-in"></div></details>
+  </section>
+
   <div class="settings" id="settings" hidden>
     <section class="pane a-light" aria-labelledby="h-light">
       <h2 id="h-light">Key light</h2>
@@ -118,6 +128,7 @@
 <script src="schema-data.js"></script>
 <script src="validate.js"></script>
 <script src="backup-status.js"></script>
+<script src="this-computer.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

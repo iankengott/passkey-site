@@ -47,6 +47,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .state p{margin:0;flex:0 1 auto;max-width:80ch}
 .dot{width:12px;height:12px;flex:none;border:2px solid var(--ink)}
 .dot.on{background:#3ddc68;border-color:#3ddc68}
+/* This computer: one row for each control */
+.pc{margin-bottom:20px}
+.start:not([hidden])~.pc{max-width:760px;margin-top:20px}
+.pc-rows{display:flex;flex-direction:column;gap:16px}
+.pc-row{display:grid;grid-template-columns:minmax(0,680px) auto;justify-content:start;gap:4px 32px;align-items:center}
+.pc-row .lbl{font-size:15px}
+.pc-row p{margin:4px 0 0;max-width:86ch;font-size:13px;color:var(--ink2)}
+.pc-row .seg button{min-width:64px;min-height:40px;font-size:15px}
+.pc-row .seg button:not([aria-pressed=true]):not(:disabled):hover{background:var(--paper3);color:var(--ink)}
+.pc-row .seg button:disabled{border:0;color:var(--ink3)}
+.pc-row .seg button+button:disabled{border-left:1.5px solid var(--line2)}
+.pc-row .seg button[aria-pressed=true]:disabled{background:var(--a1);color:var(--ink)}
+.pc-row button.small{margin-top:8px}
+.pc-msg{margin-top:12px;border-left:3px solid var(--a2);padding-left:10px;font-size:14px}
+.pc-msg p{margin:0 0 4px;overflow-wrap:anywhere;max-width:86ch}
+.pc-msg p+p{font-size:13px;color:var(--ink2)}
+.pc-msg.good{border-color:#3ddc68}.pc-msg.good p:first-child{color:#7dea9a}
+.pc-msg.bad{border-color:var(--pen)}.pc-msg.bad p:first-child{color:var(--pen)}
+.pc-copy{margin-top:12px}
+.pc-copy pre{margin:0 0 10px;padding:10px 12px;border:1.5px solid var(--line2);background:var(--paper);font:13px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;overflow-x:auto;user-select:all}
+.pc-copy button{min-height:40px}
+.pc details.sample{margin:12px 0 0}
+.pc details ul{margin:8px 0 2px;padding-left:18px;font-size:13px;color:var(--ink2)}
 .settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"light box" "more box" "save save";grid-template-rows:auto 1fr auto;gap:20px;align-items:start}
 .a-light{grid-area:light}.a-box{grid-area:box;position:sticky;top:74px}.a-more{grid-area:more;min-width:0}.savebar{grid-area:save}
 .ed:not(.more-open) .adv{display:none}
@@ -298,6 +321,9 @@ dialog .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .two{grid-template-columns:1fr}
   .ed{padding-top:14px}
   .start{padding:14px 14px 16px!important}
+  .pc-row{grid-template-columns:minmax(0,1fr)}
+  .pc-row .seg{margin-top:6px}
+  .pc-row .seg button{flex:1 1 0}
   .light-row{grid-template-columns:minmax(0,1fr);gap:10px}
   .savebar{padding:8px 10px;margin:0 -4px}
   .save-in p{order:-1;flex-basis:100%;font-size:13px}
