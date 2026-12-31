@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<title>Try Passkey: a pretend login</title>
+<title>Test sign-in | Passkey</title>
 <style>
 @font-face{font-family:"Departure Mono";src:url(assets/fonts/departure-mono.woff2) format("woff2");font-display:swap}
 :root{
@@ -54,23 +54,23 @@ button.secondary:hover{background:var(--s4);border-color:var(--ink)}
 <header>
   <div class="top">
     <a class="brand" href="index.html">Passkey</a>
-    <span class="badge">Demo only, not secure</span>
+    <span class="badge">Test page</span>
   </div>
 </header>
 <main>
   <p class="eyebrow">Try it</p>
-  <h1>A pretend login</h1>
-  <p class="lead">Save a made up login on your key here, then let Passkey fill it.</p>
-  <p class="lead">No box appears by itself. Click the Passkey icon beside the address bar and choose &quot;Add a login on this page&quot;. Type a made up username and password below. Click &quot;Add typed passwords to memory&quot;, then press the button on your key.</p>
+  <h1>Test sign-in</h1>
+  <p class="lead">Passkey shows a box beside the login below. Click <strong>Approve</strong>, then press the button on your key if it blinks.</p>
+  <p class="lead">No box? Your key has no login for this page yet. Setup can save one, or type a username and password, click the Passkey icon beside the address bar and choose &quot;Add a login on this page&quot;.</p>
 
   <section class="card">
-    <p class="notice">Made up login only. This page is static and sends nothing anywhere. Do not type a real password.</p>
+    <p class="notice">This page only tests filling. It sends nothing anywhere, so do not type a real password.</p>
     <form id="login-form" action="#" method="post" autocomplete="on">
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" autocomplete="username" placeholder="demo-user" required>
+      <input id="username" name="username" type="text" autocomplete="username" placeholder="Username" required>
 
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Made up password" required>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
 
       <div class="actions">
         <button type="submit" id="submit-btn">Sign in</button>
@@ -80,7 +80,7 @@ button.secondary:hover{background:var(--s4);border-color:var(--ink)}
     <div id="status" class="status" role="status">Ready. Nothing submitted yet.</div>
   </section>
 
-  <p class="links">Also try <a href="try-passkey.html">the pretend passkey page</a>.</p>
+  <p class="links">Also try <a href="try-passkey.html">the passkey test page</a>.</p>
 </main>
 <script>
 (function () {
